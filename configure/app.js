@@ -1,5 +1,5 @@
 const API = 'https://wildrose-widget.wildeautomations.com';
-const WIDGET = 'https://wildroseautomations.ca/wildrose-widget-sandbox.js?v=voice-universal-3';
+const WIDGET = 'https://wildroseautomations.ca/wildrose-widget-sandbox.js?v=preview-agents-1';
 const params = new URLSearchParams(location.search);
 const fromDemo = params.get('from') === 'demo';
 window.wrFunnel?.('landing');
@@ -16,6 +16,8 @@ let scanPromise = null;
 let widgetReady = false;
 let scanGeneration = 0;
 let scanValidating = false;
+let restoredAgentContext = null;
+let restoredPreview = null;
 
 function websiteUrl(raw) {
   let value = String(raw || '').trim();
@@ -100,6 +102,7 @@ function scanKnowledgeNotes() {
   if (!scanReady()) return [];
   const correction = currentSetup().businessFactsCorrection;
   const notes = correction ? [{id:'configurator_owner_correction',text:correction,source:'owner correction',sourceUrl:currentWebsite()}] : [];
+  if(restoredAgentContext){notes.push(...restoredAgentContext.filter(n=>n.source!=='owner correction'));return notes;}
   const pages = (Array.isArray(lastScan.pageKnowledge) ? lastScan.pageKnowledge : []).slice(0,120);
   pages.forEach((page,index) => {
     const parts = [String(page.title || '').slice(0,130),String(page.description || '').slice(0,350),String(page.text || '').slice(0,1050)].map(part => part.replace(/\s+/g,' ').trim()).filter(Boolean);
@@ -168,6 +171,9 @@ function mountRose() {
   script.dataset.website = currentWebsite();
   script.dataset.businessContext = liveContext();
   script.dataset.previewMode = 'true';
+  script.dataset.demoAgent = 'true';
+  script.dataset.scanId = siteScanId;
+  if(restoredPreview){script.dataset.previewId=restoredPreview.id;script.dataset.previewToken=restoredPreview.token;}
   script.dataset.loadPublished = 'false';
   script.dataset.mount = '#rose-workground-widget';
   script.dataset.inline = 'true';
@@ -223,6 +229,7 @@ function ensureDefaults() {
 async function scanWebsite(website) {
   const status = document.getElementById('scanStatus');
   const generation = ++scanGeneration;
+  restoredAgentContext = null; restoredPreview = null;
   scanValidating = true;
   if (scannedWebsite !== website) { scannedWebsite = ''; siteScanId = ''; lastScan = null; document.getElementById('businessFactsCorrection').value = ''; }
   updateScanEvidence();
@@ -287,7 +294,26 @@ if (remembered && !fromDemo && requestedWebsite && remembered.website === reques
     document.getElementById('scanStatus').className = 'scan-status show';
   }
 }
-if (fromDemo && params.get('website') && params.get('business') && params.get('summary') && params.get('scanId')) {
+let handoff = null;
+try {const saved=JSON.parse(sessionStorage.getItem('rosePreviewHandoff')||'null');if(fromDemo&&saved&&Date.parse(saved.expiresAt)>Date.now()&&new URL(saved.website).hostname===new URL(siteInput.value).hostname)handoff=saved;}catch{}
+async function restoreAgentPreview(saved){
+  try {
+    const response=await fetch(API+'/api/rose-preview/restore',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({previewId:saved.id,previewToken:saved.token})});
+    const agent=await response.json();if(!response.ok)throw Error(agent.error);
+    const config=agent.config;restoredPreview=agent;restoredAgentContext=config.context;
+    siteInput.value=config.settings.website;scannedWebsite=config.settings.website;siteScanId=agent.scanId;
+    lastScan=agent.scan||{url:scannedWebsite,pagesScanned:[scannedWebsite],pageKnowledge:config.context.map(n=>({text:n.text,url:n.sourceUrl||scannedWebsite}))};
+    document.getElementById('businessName').value=config.settings.businessName;
+    document.getElementById('agentName').value=config.appearance.assistantName;
+    document.getElementById('greeting').value=config.appearance.greetingMessage;
+    document.getElementById('businessFactsCorrection').value=config.context.filter(n=>n.source==='owner correction').map(n=>n.text).join(' ');
+    selectedTone=config.settings.assistantTone||'friendly';setChosenColor(config.appearance.brandPrimary);
+    document.getElementById('scanStatus').textContent='Your tested agent draft is ready.';document.getElementById('scanStatus').className='scan-status show';
+    updateScanEvidence();ensureDefaults();mountRose();applyRosePreview();showStep(2);
+  } catch { scanPromise=scanWebsite(currentWebsite());await scanPromise; }
+}
+if(handoff){scanPromise=restoreAgentPreview(handoff);}
+else if (fromDemo && params.get('website') && params.get('business') && params.get('summary') && params.get('scanId')) {
   try {
     const website = websiteUrl(params.get('website'));
     siteInput.value = website;
@@ -368,6 +394,7 @@ document.getElementById('checkoutForm').addEventListener('submit', async event =
   try {
     if (!scanReady()) throw new Error('The website scan is not ready. Return to Business and retry.');
     const payload={businessName:businessName(),website:websiteUrl(siteInput.value),email:document.getElementById('email').value.trim(),plan:selectedPlan,promoCode:document.getElementById('promoCode').value.trim(),source:fromDemo?'rose-configurator-demo':'rose-configurator',sourcePage:location.href,siteScanId,agentSetup:currentSetup()};
+    const preview=await window.__rosePreviewGetAgent?.();if(!preview)throw new Error('Test your Rose preview before continuing.');payload.previewId=preview.id;payload.previewToken=preview.token;
     payload.idempotencyKey = await checkoutRetryKey(payload);
     const response=await fetch(API+'/api/rose-checkout-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
     const result=await response.json().catch(()=>({}));
