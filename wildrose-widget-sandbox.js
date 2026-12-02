@@ -2972,12 +2972,12 @@
     try { retellClient?.stopCall(); } catch {}
     try {
       status.textContent = "Connecting…";
-      const [{ RetellClient }, { RoseV3VoiceClient }, call] = await Promise.all([
-        import("https://esm.sh/retell-client-js-sdk@3.0.4"),
-        import(`${String(cfg.apiBase || "").replace(/\/+$/, "")}/api/voice/start?module=voice`),
+      const [{ RoseV3VoiceClient }, call] = await Promise.all([
+
+        import(`${String(cfg.apiBase || "").replace(/\/+$/, "")}/api/voice/start?module=voice&v=elevenlabs-1`),
         api("/api/voice/start", { page: `${location.origin}${location.pathname}`, pageContext: currentPageContext(), businessId: cfg.businessId, ownerEmail: cfg.ownerEmail, businessName: cfg.businessName, website: cfg.website, businessContext: cfg.businessContext, services: cfg.services, partnerDelivery: cfg.partnerDelivery })
       ]);
-      retellClient = new RoseV3VoiceClient(RetellClient, cfg.apiBase);
+      retellClient = new RoseV3VoiceClient(null, cfg.apiBase);
       let speechReleaseTimer = null;
       const SPEECH_RELEASE_DELAY = 1150;
       const clearSpeechRelease = () => {
