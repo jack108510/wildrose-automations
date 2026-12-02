@@ -65,7 +65,7 @@
     partnerId: script?.dataset.partnerDelivery === "true" ? new URL(script?.src || location.href, location.href).searchParams.get('partner') || '' : '',
   };
   const widgetOptions = { navigation: true, autoOpen: true, productSuggestions: true, cartActions: true, voiceNavigation: true, siteControls: true };
-  const settingsReady = cfg.apiBase && cfg.businessId ? fetch(`${cfg.apiBase}/api/rose-public-config?businessId=${encodeURIComponent(cfg.businessId)}${cfg.partnerDelivery ? `&partnerDelivery=1&partner=${encodeURIComponent(cfg.partnerId)}` : ''}`)
+  const settingsReady = script?.dataset.demoAgent !== 'true' && cfg.apiBase && cfg.businessId ? fetch(`${cfg.apiBase}/api/rose-public-config?businessId=${encodeURIComponent(cfg.businessId)}${cfg.partnerDelivery ? `&partnerDelivery=1&partner=${encodeURIComponent(cfg.partnerId)}` : ''}`)
     .then(response => response.ok ? response.json() : null)
     .then(data => {
       if (cfg.partnerDelivery) {
@@ -390,6 +390,7 @@
     })};
   }
   async function loadInstalledMap(query) {
+    if(script?.dataset.demoAgent==='true'){installedMapLoaded=true;return;}
     let data;
     const body={businessId:cfg.businessId,pageUrl:location.origin+location.pathname+(/^#[/\w.-]*$/.test(location.hash)?location.hash:''),viewport:{width:innerWidth,height:innerHeight},...(query?{query:String(query).slice(0,300)}:{})};
     try {
@@ -1923,6 +1924,7 @@
     });
   }
   async function reportCapabilityOutcome(result = null) {
+    if(script?.dataset.demoAgent==='true')return;
     await settingsReady;
     if (!cfg.apiBase || !cfg.businessId || (!widgetOptions.siteControls && !result)) return;
     const controls = widgetOptions.siteControls ? discoverSiteControls().slice(0, 24).map(control => ({ id: control.id, kind: control.kind, label: control.label, options: control.options?.slice(0, 12) || [] })) : [];
@@ -2818,7 +2820,61 @@
       appendVoiceTranscript(role, text, Boolean(payload?.is_final === false || payload?.final === false));
     }
   }
+  // One server-owned agent draft feeds both preview chat and preview voice.
+  let previewAgent = null, previewDraft = null, previewFingerprint = '', previewQueue = Promise.resolve();
+  const previewEnabled = script?.dataset.demoAgent === 'true';
+  function previewSnapshot() {
+    return previewDraft || {appearance:{assistantName:cfg.title,greetingMessage:cfg.greeting,brandPrimary:cfg.accent,avatarUrl:cfg.logo},settings:{businessName:cfg.businessName,website:cfg.website || location.origin+location.pathname},context:cfg.businessContext?[{text:cfg.businessContext,source:'Preview business facts'}]:[]};
+  }
+  async function previewPost(path,body) {
+    const response=await fetch(cfg.apiBase+'/api/rose-preview'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok){const error=new Error(data.error||'Could not prepare the Rose preview.');error.status=response.status;throw error;}return data;
+  }
+  function previewCredentials(agent=previewAgent) {return agent?{previewId:agent.id,previewToken:agent.token,revision:agent.revision}:{};}
+  async function ensurePreview() {
+    const run=previewQueue.catch(()=>{}).then(async()=>{
+      const snapshot=previewSnapshot(),fingerprint=JSON.stringify(snapshot);
+      if(previewAgent && Date.parse(previewAgent.expiresAt)>Date.now() && fingerprint===previewFingerprint)return previewAgent;
+      if(!previewAgent && script?.dataset.previewId && script?.dataset.previewToken){previewAgent=await previewPost('/restore',{previewId:script.dataset.previewId,previewToken:script.dataset.previewToken});previewFingerprint=JSON.stringify(previewAgent.config);if(fingerprint!==previewFingerprint)previewAgent=await previewPost('/update',{...previewCredentials(),expectedRevision:previewAgent.revision,config:snapshot});}
+      else if(!previewAgent || Date.parse(previewAgent.expiresAt)<=Date.now()) {
+        previewAgent=await previewPost('',{preset:script?.dataset.demoPreset||undefined,scanId:script?.dataset.scanId||undefined,config:script?.dataset.demoPreset?undefined:snapshot});
+        if(script?.dataset.demoPreset||script?.dataset.scanId){previewDraft=previewAgent.config;applyPreviewAppearance(previewDraft);}
+      } else previewAgent=await previewPost('/update',{...previewCredentials(),expectedRevision:previewAgent.revision,config:snapshot});
+      previewFingerprint=JSON.stringify(previewSnapshot());
+      window.dispatchEvent(new CustomEvent('rose:preview-ready',{detail:{businessName:previewAgent.config.settings.businessName,expiresAt:previewAgent.expiresAt}}));
+      return previewAgent;
+    });previewQueue=run;return run;
+  }
+  function applyPreviewAppearance(config) {
+    const a=config.appearance||{},s=config.settings||{},copy=a.widgetCopy||{};
+    cfg.title=a.assistantName||cfg.title;cfg.greeting=copy.greeting||a.greetingMessage||cfg.greeting;cfg.businessName=s.businessName||cfg.businessName;cfg.website=s.website||cfg.website;
+    cfg.accent=a.brandPrimary||cfg.accent;if(Object.hasOwn(a,'avatarUrl'))cfg.logo=a.avatarUrl||'https://wildroseautomations.ca/logos/wildrose.png';
+    cfg.businessContext=(config.context||[]).map(n=>typeof n==='string'?n:n.text).filter(Boolean).join('\n').slice(0,14000);
+    root.style.setProperty('--accent',cfg.accent);root.style.setProperty('--accent-soft',a.brandAccent||cfg.accent);
+    for(const [name,key,fallback] of [['--rose-bg','backgroundColor','#fffaf3'],['--rose-text','textColor','#18120f'],['--rose-bubble','bubbleColor','rgba(255,255,255,.54)'],['--rose-button','buttonColor',cfg.accent]])root.style.setProperty(name,a[key]||fallback);
+    root.querySelectorAll('.wr-title h3').forEach(n=>n.textContent=cfg.title);
+    if(copy.subtitle!==undefined)root.querySelectorAll('.wr-title small').forEach(n=>{n.textContent=copy.subtitle;n.hidden=!copy.subtitle});
+    root.querySelectorAll('.wr-mark img,.wr-dot img,.wr-avatar img').forEach(n=>n.src=cfg.logo);
+    const greeting=root.querySelector('.wr-msg.bot');if(greeting)greeting.textContent=cfg.greeting;
+    if(input)input.placeholder=`Ask ${cfg.title}…`;
+  }
+  if(previewEnabled) {
+    cfg.shopping=false;for(const key of Object.keys(widgetOptions))widgetOptions[key]=false;
+    chatId=null;
+    window.__rosePreviewGetAgent=ensurePreview;
+    window.__roseWorkgroundApplyConfig=config=>{
+      if(!config)return false;const next=JSON.stringify(config);if(JSON.stringify(previewDraft)!==next){
+        if(previewDraft?.settings?.website&&previewDraft.settings.website!==config.settings?.website){previewAgent=null;previewFingerprint='';}
+        previewDraft=structuredClone(config);chatId=null;saveSiteSession();
+        try{retellClient?.stopCall();}catch{}
+        applyPreviewAppearance(config);
+      }return true;
+    };
+  }
+
   async function api(path, body) {
+    if(previewEnabled && ['/api/chat/start','/api/chat/message','/api/voice/start'].includes(path)){const agent=await ensurePreview();return previewPost(path.replace('/api',''),{...body,...previewCredentials(agent)});}
     if (host?.api) return host.api(path, body);
     const r = await fetch(cfg.apiBase + path, { method: "POST", headers: { "Content-Type": "application/json", "bypass-tunnel-reminder": "1" }, body: JSON.stringify(body || {}) });
     const data = await r.json().catch(() => ({}));
@@ -3030,3 +3086,4 @@
   if (document.readyState === "complete") observePageCapabilities();
   else window.addEventListener("load", observePageCapabilities, { once: true });
 })();
+
