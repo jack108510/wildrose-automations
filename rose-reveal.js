@@ -1,5 +1,5 @@
 import './rose-2/motion-orb.js';
-const section = document.getElementById('roseReveal');
+const section = document.getElementById('roseShowcase') || document.getElementById('roseReveal');
 const holder = document.getElementById('roseRevealCards');
 if (section && holder) {
   const orbs = [];
