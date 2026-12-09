@@ -1,44 +1,20 @@
-(() => {
-  const section = document.getElementById('roseReveal');
-  const holder = document.getElementById('roseRevealCards');
-  if (!section || !holder) return;
-
-  const palette = [
-    ['#d84a4b', -3], ['#bbc7d2', -2], ['#d4a84e', -1],
-    ['#f35b22', 0], ['#328df3', 1], ['#24b976', 2], ['#9653d7', 3]
-  ];
-  palette.forEach(([tone, slot]) => {
+import './rose-2/motion-orb.js';
+const section = document.getElementById('roseReveal');
+const holder = document.getElementById('roseRevealCards');
+if (section && holder) {
+  const orbs = [];
+  const palettes = [ ['#55c4c9','#81bfe8','#b4dcad'], ['#9475ee','#38cbd4','#f28aa4'], ['#f28aa4','#f4c19a','#c693ee'] ];
+  const svg = path => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">${path}</svg>`;
+  for (let i = 0; i < 3; i++) {
+    const slot = i - 1;
     const card = document.createElement('div');
     card.className = `rose-variant${slot === 0 ? ' rose-variant--hero' : ''}`;
-    card.style.setProperty('--tone', tone);
-    card.style.setProperty('--slot', slot);
-    card.style.setProperty('--order', Math.abs(slot));
-    card.style.setProperty('--depth', Math.abs(slot));
-    card.innerHTML = `<div class="rose-variant__head"><span class="rose-variant__mark"><img src="https://wildroseautomations.ca/logos/wildrose.png" alt=""></span><span class="rose-variant__identity"><strong>Rose</strong><small>AI intake assistant</small></span></div>
-      <div class="rose-variant__tabs"><span>Chat</span><span>Voice</span></div>
-      <div class="rose-variant__body"><div class="rose-variant__orb"></div>
-      <p class="rose-variant__copy">Ready when you are</p>
-      <span class="rose-variant__sub">Tap start and speak naturally.</span>
-      <span class="rose-variant__cta">Start talking</span></div>`;
+    for (const [key,value] of Object.entries({ tone:palettes[i][0], slot, order:Math.abs(slot), depth:Math.abs(slot) })) card.style.setProperty('--'+key,value);
+    card.innerHTML = `<div class="rose-variant__head">Rose 2.0</div><div class="rose-variant__orb"></div><p class="rose-variant__copy">Ready to talk</p><div class="r2-mini-dock"><i>${svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 10v1a6 6 0 0 0 12 0v-1m-6 7v4"/>')}</i><i>${svg('<path d="m6 3 3 5-2 2a16 16 0 0 0 7 7l2-2 5 3v3C10 22 2 14 3 3Z"/>')}</i><i>${svg('<path d="M20 16a2 2 0 0 1-2 2H9l-5 3V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2Z"/>')}</i></div>`;
     holder.append(card);
-  });
-
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let revealTimer;
-  let inView = false;
-  function onView(entries) {
-    const entry = entries[0];
-    if (!entry.isIntersecting) {
-      inView = false;
-      clearTimeout(revealTimer);
-      section.classList.remove('expanded');
-    } else if (entry.intersectionRatio >= 0.25 && !inView) {
-      inView = true;
-      if (reduced.matches) section.classList.add('expanded');
-      else revealTimer = setTimeout(() => section.classList.add('expanded'), 420);
-    }
+    orbs.push(new window.RoseMotionOrb(card.querySelector('.rose-variant__orb'), { colorMode:'multicolor', palette:palettes[i], state:'idle' }));
   }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(onView, {threshold: [0, 0.25]}).observe(section);
-  } else section.classList.add('expanded');
-})();
+  const observer = new IntersectionObserver(entries => section.classList.toggle('expanded', entries[0].isIntersecting), { threshold:0.2 });
+  observer.observe(section);
+  addEventListener('pagehide', () => { observer.disconnect(); orbs.forEach(orb => orb.destroy()); }, { once:true });
+}

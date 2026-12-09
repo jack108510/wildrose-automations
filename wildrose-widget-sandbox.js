@@ -64,6 +64,13 @@
     partnerDelivery: script?.dataset.partnerDelivery === "true",
     partnerId: script?.dataset.partnerDelivery === "true" ? new URL(script?.src || location.href, location.href).searchParams.get('partner') || '' : '',
   };
+  // Only this public website migrates here; published customer embeds stay intact.
+  const rose2Website = !host && !cfg.partnerDelivery && /^(wildroseautomations\.ca|www\.wildroseautomations\.ca|localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const rose2Base = new URL('rose-2/', script?.src || location.href);
+  let rose2Muted = false;
+  if (rose2Website) {
+    const sheet = document.createElement('link'); sheet.rel = 'stylesheet'; sheet.href = new URL('widget.css?v=2', rose2Base); document.head.append(sheet);
+  }
   const widgetOptions = { navigation: true, autoOpen: true, productSuggestions: true, cartActions: true, voiceNavigation: true, siteControls: true };
   const settingsReady = script?.dataset.demoAgent !== 'true' && cfg.apiBase && cfg.businessId ? fetch(`${cfg.apiBase}/api/rose-public-config?businessId=${encodeURIComponent(cfg.businessId)}${cfg.partnerDelivery ? `&partnerDelivery=1&partner=${encodeURIComponent(cfg.partnerId)}` : ''}`)
     .then(response => response.ok ? response.json() : null)
@@ -3030,7 +3037,7 @@
       status.textContent = "Connecting…";
       const [{ RoseV3VoiceClient }, call] = await Promise.all([
 
-        import(`${String(cfg.apiBase || "").replace(/\/+$/, "")}/api/voice/start?module=voice&v=elevenlabs-1`),
+        import(rose2Website ? new URL("voice-client.js?v=2", rose2Base).href : `${String(cfg.apiBase || "").replace(/\/+$/, "")}/api/voice/start?module=voice&v=elevenlabs-1`),
         api("/api/voice/start", { page: `${location.origin}${location.pathname}`, pageContext: currentPageContext(), businessId: cfg.businessId, ownerEmail: cfg.ownerEmail, businessName: cfg.businessName, website: cfg.website, businessContext: cfg.businessContext, services: cfg.services, partnerDelivery: cfg.partnerDelivery })
       ]);
       retellClient = new RoseV3VoiceClient(null, cfg.apiBase);
@@ -3069,7 +3076,7 @@
       retellClient.on("transcript_error", () => { note.textContent = "Live transcript is unavailable. Voice is still connected."; });
       retellClient.on("call_ended", () => { voiceBusy = false; startBtn.disabled = false; clearSpeechRelease(); panel.classList.remove("speaking"); status.textContent = "Call ended"; note.textContent = "Start another conversation anytime."; orb.classList.remove("live", "listening", "speaking"); startBtn.style.display = "inline-block"; endBtn.style.display = "none"; });
       retellClient.on("error", err => { voiceBusy = false; startBtn.disabled = false; clearSpeechRelease(); panel.classList.remove("speaking"); console.error(err); status.textContent = "Voice connection failed"; showContactFallback(note, "Rose could not start a voice call."); orb.classList.remove("live", "listening", "speaking"); startBtn.style.display = "inline-block"; endBtn.style.display = "none"; });
-      await retellClient.startCall({ accessToken: call.accessToken, callId: call.callId, transport: call.transport, iceServers: call.ice_servers, monitorToken: call.monitorToken });
+      await retellClient.startCall({ accessToken: call.accessToken, callId: call.callId, transport: call.transport, iceServers: call.ice_servers, monitorToken: call.monitorToken, muted: rose2Muted });
     } catch (err) {
       voiceBusy = false;
       startBtn.disabled = false;
@@ -3081,6 +3088,7 @@
     }
   });
   $(".wr-end-voice").addEventListener("click", () => { try { retellClient?.stopCall(); } catch {} voiceBusy = false; $(".wr-start-voice").disabled = false; });
+  if (rose2Website) import(new URL('widget-upgrade.js?v=2', rose2Base).href).then(({ mountRose2 }) => mountRose2({ root, setView, getClient: () => retellClient, getMuted: () => rose2Muted, setMuted: value => { rose2Muted = value; } })).catch(error => console.error('Rose 2.0 could not load', error));
   if (host) { host.controller.open(); host.onReady?.(); }
   const observePageCapabilities = () => { if (discoverSiteControls().length) reportCapabilityOutcome(); };
   if (document.readyState === "complete") observePageCapabilities();

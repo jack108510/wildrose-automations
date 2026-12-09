@@ -1,0 +1,13 @@
+/* Shared product chrome; the business preview retains its saved brand colors. */
+:root{color-scheme:light;--orange:#78609f;--ink:#30283b;--muted:#7b7086;--line:#e6dfed}
+body{background:#faf9fc!important;color:#30283b}
+.top{background:#fdfcff!important;border-color:#e6dfed!important}
+.top-links a,.section-kicker,.site-footer a{color:#78609f!important}
+.panel{border-color:#e6dfed!important;box-shadow:0 16px 48px #33214408!important}
+.preview{border-color:#e6dfed!important;background:#f5f2fa!important}
+.preview-live{border-color:#ded4ed!important;background:#f0eaf8!important;color:#786092!important}
+.progress span{background:#f2edf8!important;color:#786a8b}
+.brand-text strong{color:#43324f!important}
+.heading h1 span{color:#78609f!important}
+.field input,.field textarea{border-color:#e4ddea!important}
+button:focus-visible,a:focus-visible,input:focus-visible{outline-color:#aa8fd1!important}

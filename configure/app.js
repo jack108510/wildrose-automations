@@ -1,5 +1,5 @@
 const API = 'https://wildrose-widget.wildeautomations.com';
-const WIDGET = 'https://wildroseautomations.ca/wildrose-widget-sandbox.js?v=preview-agents-1';
+const WIDGET = 'https://wildroseautomations.ca/wildrose-widget-sandbox.js?v=rose2-20261208';
 const params = new URLSearchParams(location.search);
 const fromDemo = params.get('from') === 'demo';
 window.wrFunnel?.('landing');
