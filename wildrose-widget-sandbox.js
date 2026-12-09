@@ -69,7 +69,7 @@
   const rose2Base = new URL('rose-2/', script?.src || location.href);
   let rose2Muted = false;
   if (rose2Website) {
-    const sheet = document.createElement('link'); sheet.rel = 'stylesheet'; sheet.href = new URL('widget.css?v=2', rose2Base); document.head.append(sheet);
+    const sheet = document.createElement('link'); sheet.rel = 'stylesheet'; sheet.href = new URL('widget.css?v=orange-1', rose2Base); document.head.append(sheet);
   }
   const widgetOptions = { navigation: true, autoOpen: true, productSuggestions: true, cartActions: true, voiceNavigation: true, siteControls: true };
   const settingsReady = script?.dataset.demoAgent !== 'true' && cfg.apiBase && cfg.businessId ? fetch(`${cfg.apiBase}/api/rose-public-config?businessId=${encodeURIComponent(cfg.businessId)}${cfg.partnerDelivery ? `&partnerDelivery=1&partner=${encodeURIComponent(cfg.partnerId)}` : ''}`)
@@ -3088,7 +3088,7 @@
     }
   });
   $(".wr-end-voice").addEventListener("click", () => { try { retellClient?.stopCall(); } catch {} voiceBusy = false; $(".wr-start-voice").disabled = false; });
-  if (rose2Website) import(new URL('widget-upgrade.js?v=2', rose2Base).href).then(({ mountRose2 }) => mountRose2({ root, setView, getClient: () => retellClient, getMuted: () => rose2Muted, setMuted: value => { rose2Muted = value; } })).catch(error => console.error('Rose 2.0 could not load', error));
+  if (rose2Website) import(new URL('widget-upgrade.js?v=orange-1', rose2Base).href).then(({ mountRose2 }) => mountRose2({ root, setView, getClient: () => retellClient, getMuted: () => rose2Muted, setMuted: value => { rose2Muted = value; } })).catch(error => console.error('Rose 2.0 could not load', error));
   if (host) { host.controller.open(); host.onReady?.(); }
   const observePageCapabilities = () => { if (discoverSiteControls().length) reportCapabilityOutcome(); };
   if (document.readyState === "complete") observePageCapabilities();

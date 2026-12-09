@@ -3,7 +3,7 @@ const section = document.getElementById('roseReveal');
 const holder = document.getElementById('roseRevealCards');
 if (section && holder) {
   const orbs = [];
-  const palettes = [ ['#55c4c9','#81bfe8','#b4dcad'], ['#9475ee','#38cbd4','#f28aa4'], ['#f28aa4','#f4c19a','#c693ee'] ];
+  const palettes = [ ['#55c4c9','#81bfe8','#b4dcad'], ['#ff5722','#ffb066','#d76c3c'], ['#f28aa4','#f4c19a','#c693ee'] ];
   const svg = path => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">${path}</svg>`;
   for (let i = 0; i < 3; i++) {
     const slot = i - 1;

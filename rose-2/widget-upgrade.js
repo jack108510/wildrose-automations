@@ -36,7 +36,7 @@ export function mountRose2({ root, setView, getClient, getMuted, setMuted }) {
   chat.onclick = () => { if (getClient() && !getClient().ended) end.click(); setView('chat'); $('.wr-input').focus(); };
   back.onclick = () => setView('voice'); call.onclick = () => { setView('voice'); start.click(); };
   start.addEventListener('click', () => { say(''); mute.disabled = true; });
-  const orb = new window.RoseMotionOrb(stage, { state: 'idle', colorMode: 'multicolor', palette: ['#9475ee', '#38cbd4', '#f28aa4'] });
+  const orb = new window.RoseMotionOrb(stage, { state: 'idle', colorMode: 'multicolor', palette: ['#ff5722', '#ffb066', '#d76c3c'] });
   let lastColor;
   const syncTheme = () => {
     const color = root.style.getPropertyValue('--accent').trim();
