@@ -3,10 +3,18 @@ const section = document.getElementById('roseReveal');
 const holder = document.getElementById('roseRevealCards');
 if (section && holder) {
   const orbs = [];
-  const palettes = [ ['#55c4c9','#81bfe8','#b4dcad'], ['#ff5722','#ffb066','#d76c3c'], ['#f28aa4','#f4c19a','#c693ee'] ];
+  const palettes = [
+    ['#cf4964','#f2b0ab','#95395a'],
+    ['#5294d7','#a6d9ef','#5474ba'],
+    ['#55c4c9','#81bfe8','#b4dcad'],
+    ['#ff5722','#ffb066','#d76c3c'],
+    ['#f28aa4','#f4c19a','#c693ee'],
+    ['#b88a39','#f3d28d','#df9c58'],
+    ['#8c64cb','#c6a5e9','#ae7fa8'],
+  ];
   const svg = path => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">${path}</svg>`;
-  for (let i = 0; i < 3; i++) {
-    const slot = i - 1;
+  for (let i = 0; i < palettes.length; i++) {
+    const slot = i - Math.floor(palettes.length / 2);
     const card = document.createElement('div');
     card.className = `rose-variant${slot === 0 ? ' rose-variant--hero' : ''}`;
     for (const [key,value] of Object.entries({ tone:palettes[i][0], slot, order:Math.abs(slot), depth:Math.abs(slot) })) card.style.setProperty('--'+key,value);
