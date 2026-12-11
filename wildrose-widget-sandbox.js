@@ -66,6 +66,7 @@
   };
   // Only this public website migrates here; published customer embeds stay intact.
   const rose2Website = !host && !cfg.partnerDelivery && /^(wildroseautomations\.ca|www\.wildroseautomations\.ca|localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (rose2Website && !script?.dataset.defaultView) cfg.defaultView = 'voice';
   const rose2Base = new URL('rose-2/', script?.src || location.href);
   let rose2Muted = false;
   if (rose2Website) {

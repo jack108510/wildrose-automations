@@ -1,5 +1,5 @@
 const API = 'https://wildrose-widget.wildeautomations.com';
-const WIDGET = 'https://wildroseautomations.ca/wildrose-widget-sandbox.js?v=rose2-20261208';
+const WIDGET = 'https://wildroseautomations.ca/wildrose-widget-sandbox.js?v=orb-first-20261211';
 const params = new URLSearchParams(location.search);
 const fromDemo = params.get('from') === 'demo';
 window.wrFunnel?.('landing');
@@ -147,7 +147,7 @@ function applyRosePreview() {
   });
   document.getElementById('previewSite').textContent = website ? new URL(website).hostname : 'Your website assistant';
   document.getElementById('previewFoot').hidden = false;
-  document.getElementById('previewStatus').textContent = scanReady() ? 'Ask Rose about the website, or switch to voice.' : 'Rose is waiting for a saved website scan.';
+  document.getElementById('previewStatus').textContent = scanReady() ? 'Try a voice conversation, or open text chat.' : 'Rose is waiting for a saved website scan.';
   rememberDraft();
 }
 function mountRose() {
@@ -177,6 +177,7 @@ function mountRose() {
   script.dataset.loadPublished = 'false';
   script.dataset.mount = '#rose-workground-widget';
   script.dataset.inline = 'true';
+  script.dataset.defaultView = 'voice';
   script.onload = () => {
     widgetReady = true;
     document.getElementById('retryPreview').hidden = true;
@@ -192,7 +193,7 @@ function mountRose() {
       title.parentElement?.insertBefore(mark,title);
     }
     applyRosePreview();
-    document.querySelector('#rose-workground-widget .wr-tab[data-view="chat"]')?.click();
+    document.querySelector('#rose-workground-widget .wr-tab[data-view="voice"]')?.click();
   };
   script.onerror = () => {
     script.remove();
