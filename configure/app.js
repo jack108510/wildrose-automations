@@ -9,6 +9,7 @@ const goalLabels = {answer_questions:'answer questions',capture_leads:'collect c
 let selectedPlan = params.get('plan') === 'basic' ? 'Rose Basic — CA$39/mo' : 'Rose Pro — CA$129/mo';
 let selectedTone = 'friendly';
 let selectedColor = '#f15a29';
+let colorChosen = false;
 let siteScanId = '';
 let lastScan = null;
 let scannedWebsite = '';
@@ -48,6 +49,7 @@ function updateScanEvidence() {
   const card = document.getElementById('scanEvidence');
   const ready = scanReady();
   card.hidden = !ready;
+  document.getElementById('knowledgeEmpty').hidden = ready;
   const next = document.getElementById('toCheckout');
   next.disabled = scanValidating;
   next.innerHTML = scanValidating ? 'Checking website…' : 'Review plans <span aria-hidden="true">→</span>';
@@ -81,16 +83,17 @@ function updateScanEvidence() {
   document.getElementById('agentError').textContent = '';
 }
 function showStep(number) {
-  Object.entries(steps).forEach(([key, element]) => element.hidden = Number(key) !== number);
+  Object.entries(steps).forEach(([key, element]) => element.hidden = number === 3 ? Number(key) !== 3 : Number(key) === 3);
+  document.body.classList.toggle('checkout-mode', number === 3);
   document.querySelectorAll('[data-progress]').forEach(item => {
     const n = Number(item.dataset.progress);
     item.classList.toggle('current', n === number);
     item.classList.toggle('done', n < number);
   });
-  const heading = steps[number].querySelector('h2');
+  const heading = number === 2 ? document.getElementById('agentIdentityHeading') : steps[number].querySelector('h2');
   heading.setAttribute('tabindex', '-1');
   heading.focus({preventScroll:true});
-  window.scrollTo({top:0,behavior:'smooth'});
+  heading.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function selectedGoals() { return [...document.querySelectorAll('[data-goal][aria-pressed=true]')].map(button => button.dataset.goal); }
 function currentSetup() {
@@ -220,6 +223,9 @@ function setChosenColor(color) {
     document.querySelector('.colors').prepend(choice);
   }
   document.querySelectorAll('[data-color]').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.color.toLowerCase() === selectedColor)));
+  document.getElementById('brandColorHex').value = selectedColor;
+  document.getElementById('brandColorHex').setCustomValidity('');
+  document.getElementById('brandColorPicker').value = selectedColor;
   applyRosePreview();
 }
 function ensureDefaults() {
@@ -232,7 +238,7 @@ async function scanWebsite(website) {
   const generation = ++scanGeneration;
   restoredAgentContext = null; restoredPreview = null;
   scanValidating = true;
-  if (scannedWebsite !== website) { scannedWebsite = ''; siteScanId = ''; lastScan = null; document.getElementById('businessFactsCorrection').value = ''; }
+  if (scannedWebsite !== website) { const changingWebsite=Boolean(scannedWebsite);scannedWebsite = ''; siteScanId = ''; lastScan = null;if(changingWebsite)document.getElementById('businessFactsCorrection').value = ''; }
   updateScanEvidence();
   status.textContent = 'Rose is reading your website.';
   status.className = 'scan-status show';
@@ -249,7 +255,7 @@ async function scanWebsite(website) {
     scanValidating = false;
     const name = suggestedBusinessName(lastScan.businessName || lastScan.brandName || lastScan.title, website);
     if (name && !businessName()) document.getElementById('businessName').value = name;
-    setChosenColor((lastScan.brandColors || [])[0]);
+    if (!colorChosen) setChosenColor((lastScan.brandColors || [])[0]);
     status.textContent = 'Website scanned and saved. Rose is ready to preview.';
     status.className = 'scan-status show';
     updateScanEvidence();
@@ -287,6 +293,7 @@ if (remembered && !fromDemo && requestedWebsite && remembered.website === reques
   scannedWebsite = siteScanId && lastScan ? remembered.website : '';
   if (Array.isArray(remembered.agentSetup?.goals)) document.querySelectorAll('[data-goal]').forEach(item => item.setAttribute('aria-pressed', String(remembered.agentSetup.goals.includes(item.dataset.goal))));
   selectedTone = remembered.agentSetup?.tone || selectedTone;
+  colorChosen = Boolean(remembered.agentSetup?.color);
   setChosenColor(remembered.agentSetup?.color || selectedColor);
   document.querySelectorAll('[data-tone]').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.tone === selectedTone)));
   updateScanEvidence();
@@ -308,7 +315,7 @@ async function restoreAgentPreview(saved){
     document.getElementById('agentName').value=config.appearance.assistantName;
     document.getElementById('greeting').value=config.appearance.greetingMessage;
     document.getElementById('businessFactsCorrection').value=config.context.filter(n=>n.source==='owner correction').map(n=>n.text).join(' ');
-    selectedTone=config.settings.assistantTone||'friendly';setChosenColor(config.appearance.brandPrimary);
+    selectedTone=config.settings.assistantTone||'friendly';colorChosen=true;setChosenColor(config.appearance.brandPrimary);
     document.getElementById('scanStatus').textContent='Your tested agent draft is ready.';document.getElementById('scanStatus').className='scan-status show';
     updateScanEvidence();ensureDefaults();mountRose();applyRosePreview();showStep(2);
   } catch { scanPromise=scanWebsite(currentWebsite());await scanPromise; }
@@ -318,7 +325,7 @@ else if (fromDemo && params.get('website') && params.get('business') && params.g
   try {
     const website = websiteUrl(params.get('website'));
     siteInput.value = website;
-    setChosenColor(params.get('accent'));
+    colorChosen=true;setChosenColor(params.get('accent'));
     ensureDefaults();
     document.getElementById('scanStatus').textContent = 'Checking the pages behind your demo.';
     document.getElementById('scanStatus').className = 'scan-status show';
@@ -335,7 +342,7 @@ else if (fromDemo && params.get('website') && params.get('business') && params.g
 
 for (const button of document.querySelectorAll('[data-goal]')) button.addEventListener('click', () => { button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true')); updatePreview(); });
 for (const button of document.querySelectorAll('[data-tone]')) button.addEventListener('click', () => { selectedTone = button.dataset.tone; document.querySelectorAll('[data-tone]').forEach(item => item.setAttribute('aria-pressed', String(item === button))); updatePreview(); });
-document.querySelector('.colors').addEventListener('click', event => { const button = event.target.closest('[data-color]'); if (button) setChosenColor(button.dataset.color); });
+document.querySelector('.colors').addEventListener('click', event => { const button = event.target.closest('[data-color]'); if (button) { colorChosen=true;setChosenColor(button.dataset.color); } });
 for (const button of document.querySelectorAll('[data-plan]')) button.addEventListener('click', () => { selectedPlan = button.dataset.plan; document.querySelectorAll('[data-plan]').forEach(item => item.setAttribute('aria-pressed', String(item === button))); });
 document.querySelectorAll('[data-plan]').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.plan === selectedPlan)));
 for (const button of document.querySelectorAll('[data-back]')) button.addEventListener('click', () => showStep(Number(button.dataset.back)));
@@ -360,15 +367,16 @@ form.addEventListener('submit', async event => {
   button.disabled = true; button.textContent = 'Reading website…';
   if (scannedWebsite !== website) scanPromise = scanWebsite(website);
   if (scanPromise) await scanPromise;
-  button.disabled = false; button.textContent = 'Create preview ↗';
+  button.disabled = false; button.textContent = 'Scan website →';
   if (!scanReady()) { status.textContent='Rose needs a saved website scan before setup can continue. Try again.'; status.className='scan-status show warn'; return; }
   ensureDefaults(); mountRose(); applyRosePreview();
   if (!fromDemo) { const next = new URL(location.href); next.searchParams.set('website', website); history.replaceState(null, '', next); }
   showStep(2);
 });
 document.getElementById('toCheckout').addEventListener('click', () => {
+  const colorField=document.getElementById('brandColorHex');if(!colorField.checkValidity()){colorField.focus();colorField.reportValidity();return;}
   const setup = currentSetup();
-  if (!scanReady()) { document.getElementById('agentError').textContent='The website scan has not finished saving. Try the scan again before checkout.'; return; }
+  if (!scanReady()) { const message='Scan your website before reviewing plans.';document.getElementById('agentError').textContent=message;document.getElementById('scanStatus').textContent=message;document.getElementById('scanStatus').className='scan-status show warn';document.getElementById('website').focus();return; }
   if (!businessName()) { document.getElementById('agentError').textContent='Add your business name to continue.'; document.getElementById('businessName').focus(); return; }
   if (!setup.assistantName) { document.getElementById('agentName').focus(); return; }
   document.getElementById('summaryName').textContent = setup.assistantName;
@@ -408,3 +416,13 @@ document.getElementById('checkoutForm').addEventListener('submit', async event =
   } catch(cause) { error.textContent=cause.message||'Could not start checkout. Please try again.'; button.disabled=false; button.innerHTML='Continue to Square <span aria-hidden="true">→</span>'; }
 });
 applyRosePreview();
+
+// Workspace navigation uses the same scan and checkout guards as the original editor.
+document.querySelectorAll('[data-editor-target]').forEach(link=>link.addEventListener('click',event=>{
+ event.preventDefault();const target=document.getElementById(link.dataset.editorTarget);showStep(link.dataset.editorTarget==='businessStep'?1:2);target.scrollIntoView({behavior:'smooth',block:'start'});
+}));
+for(const id of ['reviewPlans','reviewPlansNav'])document.getElementById(id).addEventListener('click',()=>document.getElementById('toCheckout').click());
+document.getElementById('brandColorPicker').addEventListener('input',event=>{colorChosen=true;setChosenColor(event.target.value);});
+const hex=document.getElementById('brandColorHex');
+hex.addEventListener('input',()=>{hex.setCustomValidity('');if(/^#[0-9a-f]{6}$/i.test(hex.value)){colorChosen=true;setChosenColor(hex.value);}});
+hex.addEventListener('change',()=>{hex.setCustomValidity(/^#[0-9a-f]{6}$/i.test(hex.value)?'':'Use a six-digit hex color, for example #ff5722.');if(!hex.checkValidity())hex.reportValidity();});
