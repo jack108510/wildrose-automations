@@ -37,16 +37,24 @@ export function mountRose2({ root, setView, getClient, getMuted, setMuted }) {
   back.onclick = () => setView('voice'); call.onclick = () => { setView('voice'); start.click(); };
   start.addEventListener('click', () => { say(''); mute.disabled = true; });
   const orb = new window.RoseMotionOrb(stage, { state: 'idle', colorMode: 'multicolor', palette: ['#ff5722', '#ffb066', '#d76c3c'] });
+  const launcher = $('.wr-fab');
+  const launcherStage = document.createElement('span');
+  launcherStage.className = 'r2-launcher-orb';
+  launcherStage.setAttribute('aria-hidden', 'true');
+  launcher.replaceChildren(launcherStage);
+  launcher.title = 'Open Rose';
+  const launcherOrb = root.classList.contains('inline') ? null : new window.RoseMotionOrb(launcherStage, { state: 'idle', colorMode: 'multicolor', palette: ['#ff5722', '#ffb066', '#d76c3c'] });
   let lastColor;
   const syncTheme = () => {
     const color = root.style.getPropertyValue('--accent').trim();
-    if (/^#[0-9a-f]{6}$/i.test(color) && color !== lastColor) { lastColor = color; orb.setColor(color).setColorMode('single'); }
+    if (/^#[0-9a-f]{6}$/i.test(color) && color !== lastColor) { lastColor = color; orb.setColor(color).setColorMode('single'); launcherOrb?.setColor(color).setColorMode('single'); }
   };
   const themeObserver = new MutationObserver(syncTheme);
   themeObserver.observe(root, { attributes: true, attributeFilter: ['style'] });
   syncTheme();
   let lastState;
   function sync() {
+    launcher.setAttribute('aria-expanded', String(panel.classList.contains('open')));
     const chatMode = $('.wr-view[data-view="chat"]').classList.contains('active');
     root.classList.toggle('r2-chat-mode', chatMode);
     const status = $('.wr-status').textContent;
@@ -56,9 +64,10 @@ export function mountRose2({ root, setView, getClient, getMuted, setMuted }) {
     if (!start.disabled) mute.disabled = false;
   }
   const observer = new MutationObserver(sync);
+  observer.observe(panel, { attributes: true, attributeFilter: ['class'] });
   observer.observe($('.wr-status'), { childList: true, subtree: true, characterData: true });
   observer.observe($('.wr-view[data-view="chat"]'), { attributes: true, attributeFilter: ['class'] });
   observer.observe(start, { attributes: true, attributeFilter: ['disabled'] });
   root.id = 'rose2-widget'; root.classList.add('rose2'); root.dataset.roseVersion = '2.0'; syncMute(); sync(); say('');
-  addEventListener('pagehide', () => { observer.disconnect(); themeObserver.disconnect(); orb.destroy(); getClient()?.stopCall(); }, { once: true });
+  addEventListener('pagehide', () => { observer.disconnect(); themeObserver.disconnect(); orb.destroy(); launcherOrb?.destroy(); getClient()?.stopCall(); }, { once: true });
 }
