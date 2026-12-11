@@ -52,6 +52,11 @@
 @media(max-width:760px){.glow-feature{grid-template-columns:1fr;padding:42px 10px 22px;gap:28px;margin-bottom:16px}.glow-feature h2{font-size:clamp(42px,10vw,60px)}.glow-feature-copy>p:last-child{font-size:17px}.glow-invitation{padding:24px 0 0;border-left:0;border-top:1px solid #ffffff16}.glow-question{font-size:27px;margin-top:16px}.glow-caption{justify-content:flex-start;flex-wrap:wrap;gap:10px;font-size:11px}.glow-guide{bottom:max(12px,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.rose-glow-target{transition:none!important}}
 </style>
+<style>
+.glow-demo-link{display:inline-flex;align-items:center;justify-content:center;gap:28px;padding:14px 20px;min-height:50px;border:1px solid #ff9d7655;border-radius:12px;background:#ff5722;color:#21130b;font-size:15px;font-weight:600;text-decoration:none;box-shadow:0 0 30px #ff57221a}
+.glow-demo-link svg{width:20px;height:20px}.glow-demo-link:hover{background:#ff7549}.glow-demo-link:focus-visible{outline:3px solid #ffb38f;outline-offset:4px}
+.glow-invitation #glowStart{display:block;min-height:44px;padding:12px 0 0;margin:8px 0 0;border:0;border-radius:0;background:transparent;color:#c29e89;font-size:12px;font-weight:400;box-shadow:none;text-decoration:underline;text-underline-offset:4px}
+</style>
 </head>
 <body>
   <nav class="wr-site-nav" aria-label="Wildrose navigation">
@@ -117,8 +122,9 @@
       <div class="glow-invitation">
         <span class="glow-demo-label">Try it on this page</span>
         <p class="glow-question">“Where can I try Rose<br>on my website?”</p>
-        <button type="button" id="glowStart">Show me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
-        <p class="glow-explanation">Follow the highlight to the website field.<br>You make each click.</p>
+        <a class="glow-demo-link" href="/rose-glow-demo.html">Try Glow demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <button type="button" id="glowStart">Or try Glow on this page</button>
+        <p class="glow-explanation">Ask for a direction. Follow each glowing step.<br>You make every click.</p>
       </div>
       <div class="glow-caption"><span>One question.</span><span aria-hidden="true">→</span><span>The right place.</span><span aria-hidden="true">→</span><span>A clear next step.</span></div>
     </section>
