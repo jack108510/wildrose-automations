@@ -170,6 +170,33 @@
     .wr-hero-demo #tryRoseNote{margin:10px 0 0;text-align:center}
     @media(max-width:480px){.wr-hero-demo .wr-try-bar{flex-direction:column}.wr-hero-demo .wr-try-bar input{width:100%}.wr-hero-demo .wr-try-bar button{width:100%}}
   </style>
+<style>.r2-glow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;padding:64px 0 90px;border-top:1px solid #ffffff18;scroll-margin-top:100px}
+.r2-glow h2{font-size:clamp(36px,4.5vw,60px);font-weight:500;line-height:1.08;letter-spacing:-.045em;margin:0 0 24px}
+.r2-glow-copy>p:not(.r2-kicker){font-size:17px;line-height:1.7;color:#b7aaa3;max-width:480px}
+.r2-glow button{font:inherit;cursor:pointer;min-height:46px;border-radius:12px;border:1px solid #ffffff2b;padding:12px 18px;background:#31231c;color:#fff8f5}
+.r2-glow #glowStart{margin-top:12px;background:#ff5722;color:#21140e;border-color:#ff5722;font-weight:650}
+.r2-glow button:focus-visible{outline:3px solid #ffb18d;outline-offset:5px}
+.r2-glow-example{min-width:0;padding:24px;border:1px solid #ffffff24;border-radius:24px;background:linear-gradient(145deg,#241a15,#17110e);box-shadow:0 22px 54px #0003}
+.r2-glow-caption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#d9b29f;font-size:12px}
+.r2-glow-caption span:last-child{color:#a6958b}
+.r2-glow-prompt{margin-top:24px;padding:18px;background:#ffffff08;border:1px solid #ffffff12;border-radius:15px}
+.r2-glow-prompt span,.r2-glow-page-label{color:#bfa89b;font-size:12px}
+.r2-glow-prompt p{font-size:20px;line-height:1.4;margin:7px 0 0;color:#fff8f5}
+.r2-glow-status{min-height:48px;font-size:14px;line-height:1.6;color:#e7c1ae;margin:18px 0}
+.r2-glow-page{padding:24px;background:#fcf7f3;color:#3e3028;border-radius:15px}
+.r2-glow-page h3{font-size:24px;letter-spacing:-.03em;margin:14px 0 8px}
+.r2-glow-page p{font-size:14px;line-height:1.6;color:#756358}
+.r2-glow-page-label{color:#8b7162}
+.r2-glow-page button{background:#fff;border-color:#dfcec3;color:#49352a;font-weight:600}
+#glowQuoteStep{margin-top:24px;padding-top:6px;border-top:1px solid #e9dcd3}
+#glowQuoteStep h4{font-size:17px;font-weight:600}
+.r2-glow-page button.r2-glow-target{outline:2px solid #ff5722;outline-offset:4px;box-shadow:0 0 0 8px #ff572222,0 0 28px #ff57226b;animation:r2GlowPulse 1.8s ease-in-out infinite}
+.r2-glow-footnote{font-size:12px;line-height:1.5;color:#b5a095;margin:16px 0 0}
+.r2-glow [hidden]{display:none!important}
+@keyframes r2GlowPulse{50%{box-shadow:0 0 0 11px #ff572212,0 0 36px #ff572278}}
+@media(max-width:760px){.r2-glow{grid-template-columns:1fr;gap:28px;padding:44px 8px 64px}.r2-glow-example{padding:18px}.r2-glow-page{padding:20px}.r2-glow-prompt p{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.r2-glow-page button.r2-glow-target{animation:none}}
+</style>
 </head>
 <body>
   <nav class="wr-site-nav" aria-label="Wildrose navigation">
@@ -212,6 +239,29 @@
         <article><span>Voice &amp; text</span><h3>Talk. Type. Stay here.</h3><p>Start a call or open text chat in the same compact frame. Mute your microphone or end the call whenever you choose.</p></article>
         <article><span>The animated orb</span><h3>A little more presence.</h3><p>Rose’s new motion orb responds as the conversation moves between listening, thinking, and speaking.</p></article>
         <article><span>Made for your business</span><h3>Your knowledge. Your look.</h3><p>Preview Rose with information from your website. Review the answers, choose your colors, and test before you install.</p></article>
+      </div>
+    </section>
+    <section class="r2-glow" id="glow" aria-labelledby="glowTitle">
+      <div class="r2-glow-copy">
+        <p class="r2-kicker">Meet Glow</p>
+        <h2 id="glowTitle">Ask Rose.<br>Follow the glow.</h2>
+        <p>Help visitors find their way. Glow highlights the next button or link, so they can follow along one step at a time.</p>
+        <p>From finding a service to starting an enquiry, Rose can show the way. Your visitor stays in control of each click.</p>
+        <button type="button" id="glowStart" aria-controls="glowExample">Show me how it works <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="r2-glow-example" id="glowExample">
+        <div class="r2-glow-caption"><span>Glow in action</span><span>Interactive illustration</span></div>
+        <div class="r2-glow-prompt"><span>A visitor asks</span><p>“Where can I request a quote?”</p></div>
+        <p class="r2-glow-status" id="glowStatus" role="status" aria-live="polite">Press “Show me how it works” to begin.</p>
+        <div class="r2-glow-page">
+          <span class="r2-glow-page-label">Example business website</span>
+          <h3>How can we help?</h3>
+          <p>Explore our services and find your next step.</p>
+          <button type="button" id="glowServices">Explore services</button>
+          <div id="glowQuoteStep" hidden><h4>Let’s talk about your project.</h4><button type="button" id="glowQuote">Request a quote</button></div>
+          <p id="glowComplete" hidden>You found the quote request. On your website, this is where your enquiry form would open.</p>
+        </div>
+        <p class="r2-glow-footnote">Example only. Nothing is submitted.</p>
       </div>
     </section>
     <section class="rose-reveal" id="roseReveal" aria-labelledby="roseRevealTitle">
@@ -2940,5 +2990,27 @@
     })();
   </script>
 <footer class="r2-footer"><a href="/">Wildrose · Rose 2.0</a><nav aria-label="Footer"><a href="/configure/">Get started</a><a href="/rose-connectors/">Rose Designer</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:jack@wildroseautomations.ca">Contact</a></nav></footer>
+<script>(()=>{
+  const get=id=>document.getElementById(id);
+  const start=get('glowStart'),services=get('glowServices'),quote=get('glowQuote'),step=get('glowQuoteStep'),complete=get('glowComplete'),status=get('glowStatus');
+  let active=false;
+  function highlight(target){[services,quote].forEach(button=>button.classList.toggle('r2-glow-target',button===target));}
+  start.addEventListener('click',()=>{
+    active=true;step.hidden=true;complete.hidden=true;highlight(services);
+    status.textContent='Rose: First, choose the glowing “Explore services” button.';
+    start.firstChild.textContent='Replay the example ';
+    services.focus({preventScroll:true});
+  });
+  services.addEventListener('click',()=>{
+    step.hidden=false;complete.hidden=true;highlight(active?quote:null);
+    status.textContent=active?'Rose: Now choose “Request a quote”.':'The services area is open. Choose “Request a quote” to continue.';
+    quote.focus({preventScroll:true});
+  });
+  quote.addEventListener('click',()=>{
+    highlight(null);complete.hidden=false;active=false;
+    status.textContent='You found it. Glow guides the way; you choose each click.';
+  });
+})();
+</script>
 </body>
 </html>
