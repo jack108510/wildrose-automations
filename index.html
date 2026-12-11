@@ -25,38 +25,9 @@
   </style>
 
 
-<style>.glow-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);column-gap:90px;row-gap:48px;align-items:center;padding:64px 28px 32px;max-width:1080px;margin:0 auto 40px;border-top:1px solid #ffffff18;scroll-margin-top:60px}
-.glow-eyebrow{display:flex;align-items:center;gap:9px;color:#e6bda8;font-size:13px;margin:0 0 24px;letter-spacing:.02em}
-.glow-eyebrow>span{width:7px;height:7px;border-radius:50%;background:#ff875b;box-shadow:0 0 16px #ff5722a0}
-.glow-feature h2{font-size:clamp(44px,5.5vw,68px);line-height:1.05;letter-spacing:-.055em;font-weight:500;margin:0 0 24px}
-.glow-feature h2 em{font-style:normal;color:#ff875b}
-.glow-feature-copy>p:last-child{color:#bcaea5;font-size:18px;line-height:1.65;margin:0}
-.glow-invitation{padding:36px 0 36px 40px;border-left:1px solid #ffffff20}
-.glow-demo-label{font-size:12px;color:#a99689}
-.glow-question{font-size:clamp(23px,2.8vw,32px);line-height:1.35;letter-spacing:-.025em;color:#f6e8de;margin:20px 0 26px}
-#glowStart{display:inline-flex;align-items:center;justify-content:center;gap:28px;padding:14px 20px;min-height:50px;border:1px solid #ff9d7655;border-radius:12px;background:#ff5722;color:#21130b;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 0 30px #ff57221a}
-#glowStart svg{width:20px;height:20px}
-#glowStart:hover{background:#ff7549;box-shadow:0 0 34px #ff572238}
-#glowStart:focus-visible,.glow-guide button:focus-visible{outline:3px solid #ffb38f;outline-offset:4px}
-.glow-explanation{font-size:13px;line-height:1.65;color:#a99689;margin:18px 0 0}
-.glow-caption{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:22px;padding:24px 0 0;border-top:1px solid #ffffff10;color:#a79385;font-size:13px}
-.glow-caption span[aria-hidden]{color:#c77952}
-.rose-glow-target{outline:2px solid #ff875b!important;outline-offset:5px!important;box-shadow:0 0 0 9px #ff57221c,0 0 38px #ff572266!important;transition:box-shadow .25s ease!important;border-radius:10px}
-.glow-guide[hidden]{display:none!important}
-.glow-guide{position:fixed;z-index:2147483001;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(480px,calc(100vw - 32px));padding:15px 16px 11px;border:1px solid #875337;border-radius:18px;background:#23170ff5;color:#faeade;box-shadow:0 15px 60px #0008;font-family:Inter,system-ui,sans-serif}
-.glow-guide-content{display:flex;align-items:center;gap:13px}
-.glow-guide-mark{font-size:24px;color:#ff9368}
-.glow-guide p{margin:0;flex:1;font-size:14px;line-height:1.5}
-.glow-guide button{width:36px;height:36px;flex:none;border:1px solid #ffffff22;border-radius:50%;background:#ffffff06;color:#c9ad9c;cursor:pointer;font-size:22px}
-.glow-guide-label{display:block;color:#a3816e;font-size:10px;margin:9px 0 0 37px;letter-spacing:.02em}
-@media(max-width:760px){.glow-feature{grid-template-columns:1fr;padding:42px 10px 22px;gap:28px;margin-bottom:16px}.glow-feature h2{font-size:clamp(42px,10vw,60px)}.glow-feature-copy>p:last-child{font-size:17px}.glow-invitation{padding:24px 0 0;border-left:0;border-top:1px solid #ffffff16}.glow-question{font-size:27px;margin-top:16px}.glow-caption{justify-content:flex-start;flex-wrap:wrap;gap:10px;font-size:11px}.glow-guide{bottom:max(12px,env(safe-area-inset-bottom))}}
-@media(prefers-reduced-motion:reduce){.rose-glow-target{transition:none!important}}
-</style>
-<style>
-.glow-demo-link{display:inline-flex;align-items:center;justify-content:center;gap:28px;padding:14px 20px;min-height:50px;border:1px solid #ff9d7655;border-radius:12px;background:#ff5722;color:#21130b;font-size:15px;font-weight:600;text-decoration:none;box-shadow:0 0 30px #ff57221a}
-.glow-demo-link svg{width:20px;height:20px}.glow-demo-link:hover{background:#ff7549}.glow-demo-link:focus-visible{outline:3px solid #ffb38f;outline-offset:4px}
-.glow-invitation #glowStart{display:block;min-height:44px;padding:12px 0 0;margin:8px 0 0;border:0;border-radius:0;background:transparent;color:#c29e89;font-size:12px;font-weight:400;box-shadow:none;text-decoration:underline;text-underline-offset:4px}
-</style>
+
+
+<style>.rose-video-section{max-width:1000px;margin:0 auto;padding:58px 0 16px;border-top:1px solid #ffffff18;text-align:center;scroll-margin-top:50px}.rose-video-eyebrow{color:#d3aa93;font-size:13px;margin:0 0 16px}.rose-video-section h2{font-size:clamp(34px,4.8vw,58px);font-weight:500;line-height:1.1;letter-spacing:-.045em;margin:0 0 30px}.rose-video-player{overflow:hidden;border:1px solid #ffffff24;border-radius:20px;background:#16100c}.rose-video-player video{display:block;width:100%;aspect-ratio:16/9;background:#16100c}.rose-video-caption{font-size:12px;line-height:1.65;color:#a78f7e;margin:16px 0 0}@media(max-width:760px){.rose-video-section{padding-top:36px}.rose-video-player{border-radius:12px}.rose-video-section h2{margin-bottom:24px}}</style>
 </head>
 <body>
   <nav class="wr-site-nav" aria-label="Wildrose navigation">
@@ -113,25 +84,12 @@
         <iframe id="rosePreviewFrame" title="Rose preview for your website" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </section>
     </section>
-    <section class="glow-feature" id="glow" aria-labelledby="glowTitle">
-      <div class="glow-feature-copy">
-        <p class="glow-eyebrow"><span aria-hidden="true"></span> Meet Glow</p>
-        <h2 id="glowTitle">Ask Rose.<br><em>Follow the glow.</em></h2>
-        <p>Don’t just tell visitors where to go.<br>Light up their next step.</p>
-      </div>
-      <div class="glow-invitation">
-        <span class="glow-demo-label">Try it on this page</span>
-        <p class="glow-question">“Where can I try Rose<br>on my website?”</p>
-        <a class="glow-demo-link" href="/rose-glow-demo.html">Try Glow demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-        <button type="button" id="glowStart">Or try Glow on this page</button>
-        <p class="glow-explanation">Ask for a direction. Follow each glowing step.<br>You make every click.</p>
-      </div>
-      <div class="glow-caption"><span>One question.</span><span aria-hidden="true">→</span><span>The right place.</span><span aria-hidden="true">→</span><span>A clear next step.</span></div>
+    <section class="rose-video-section" id="glow" aria-labelledby="glowTitle">
+      <p class="rose-video-eyebrow">Rose demo</p>
+      <h2 id="glowTitle">See Rose in action.</h2>
+      <div class="rose-video-player"><video controls playsinline preload="metadata" poster="https://partners-pilot.wildroseautomations.ca/demo/rose-demo-poster.jpg" aria-label="Rose demo walkthrough"><source src="https://partners-pilot.wildroseautomations.ca/demo/rose-demo-59s.mp4" type="video/mp4">Your browser cannot play this video. <a href="https://partners-pilot.wildroseautomations.ca/demo/rose-demo-59s.mp4">Watch the demo video</a>.</video></div>
+      <p class="rose-video-caption">59-second recorded walkthrough · Simulated demo with an earlier Rose interface.</p>
     </section>
-    <div class="glow-guide" id="glowGuide" role="region" aria-label="Glow page guide" hidden>
-      <div class="glow-guide-content"><span class="glow-guide-mark" aria-hidden="true">✦</span><p id="glowGuideMessage" role="status" aria-live="polite"></p><button type="button" id="glowGuideClose" aria-label="End Glow demo">×</button></div>
-      <span class="glow-guide-label">Glow · Guided page demo</span>
-    </div>
   </main>
   <script src="rose-reveal.js?v=hero-seven-1" type="module"></script>
   <script src="rose-funnel-client.js?v=4" data-api-base="https://rose-publisher.wildeautomations.com"></script>
@@ -200,32 +158,6 @@
   </script>
 <footer class="r2-footer"><a href="/">Wildrose · Rose 2.0</a><nav aria-label="Footer"><a href="/configure/">Get started</a><a href="/rose-connectors/">Rose Designer</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:jack@wildroseautomations.ca">Contact</a></nav></footer>
 
-<script>(()=>{
-  const get=id=>document.getElementById(id),input=get('tryRoseWebsite'),form=get('try-rose'),submit=form.querySelector('button[type="submit"]'),guide=get('glowGuide'),message=get('glowGuideMessage');
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let active=false;
-  function clear(){[input,submit].forEach(node=>node.classList.remove('rose-glow-target'));}
-  function end(){active=false;clear();guide.hidden=true;}
-  function step(){
-    if(!active)return;
-    clear();let site;
-    try{site=new URL(/^https?:\/\//i.test(input.value.trim())?input.value.trim():'https://'+input.value.trim());}catch{}
-    const ready=site&&['https:','http:'].includes(site.protocol)&&site.hostname.includes('.');
-    (ready?submit:input).classList.add('rose-glow-target');
-    message.textContent=ready?'That’s it. Choose “Demo my website” to build your Rose preview.':'Start here. Enter your website in the glowing field.';
-  }
-  get('glowStart').addEventListener('click',()=>{
-    active=true;guide.hidden=false;step();
-    form.scrollIntoView({behavior:reduced?'instant':'smooth',block:'center'});
-    input.focus({preventScroll:true});
-  });
-  input.addEventListener('input',step);
-  form.addEventListener('submit',()=>{if(active&&form.checkValidity())end();});
-  get('rosePreviewClose').addEventListener('click',end);
-  get('glowGuideClose').addEventListener('click',()=>{end();get('glowStart').focus({preventScroll:true});});
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&active){end();input.focus({preventScroll:true});}});
-  addEventListener('pagehide',end,{once:true});
-})();
-</script>
+
 </body>
 </html>
