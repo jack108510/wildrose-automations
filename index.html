@@ -160,6 +160,16 @@
   <link rel="stylesheet" href="demo-layout.css?v=homepage-buy-cta-1">
   <link rel="stylesheet" href="rose-reveal.css?v=inline-preview-1">
   <link rel="stylesheet" href="rose-2/site.css?v=hero-seven-1">
+  <style>
+    .wr-site-hero .wr-hero-demo{width:min(660px,100%);margin:28px auto 0;position:relative;z-index:3;scroll-margin-top:110px;text-align:left}
+    .wr-hero-demo label{display:block;margin-bottom:10px;color:#eecab8;font-size:14px;font-weight:600}
+    .wr-hero-demo .wr-try-bar{display:flex;width:100%;gap:8px;padding:7px;border:1px solid;border-radius:14px}
+    .wr-hero-demo .wr-try-bar input{flex:1;min-width:0;width:0;padding:12px 14px;border:0;background:transparent;font:inherit;font-size:16px}
+    .wr-hero-demo .wr-try-bar button{flex:none;padding:13px 20px;border:0;border-radius:9px;font:inherit;font-weight:650}
+    .wr-hero-demo .wr-try-bar:focus-within{outline:2px solid #ff875b;outline-offset:3px}
+    .wr-hero-demo #tryRoseNote{margin:10px 0 0;text-align:center}
+    @media(max-width:480px){.wr-hero-demo .wr-try-bar{flex-direction:column}.wr-hero-demo .wr-try-bar input{width:100%}.wr-hero-demo .wr-try-bar button{width:100%}}
+  </style>
 </head>
 <body>
   <nav class="wr-site-nav" aria-label="Wildrose navigation">
@@ -177,10 +187,14 @@
       <div class="wr-site-label"><span aria-hidden="true"></span>Introducing Rose 2.0</div>
       <h1 id="heroTitle">Your website.<br><em>Now in conversation.</em></h1>
       <p class="wr-site-lead">Meet Rose 2.0. A familiar voice, a thoughtful answer, and a clear next step — all in one compact assistant, made for your business.</p>
-      <div class="wr-site-hero-actions">
-        <a class="wr-site-cta" href="#try-rose">See Rose on My Site</a>
-        <a class="wr-site-hero-buy" href="https://wildroseautomations.ca/configure/">Configure Rose 2.0</a>
-      </div>
+      <form class="wr-try-form wr-hero-demo" id="try-rose" action="https://wildroseautomations.ca/ai-tool-mockup-final.html" method="get">
+        <label for="tryRoseWebsite">See Rose on your website</label>
+        <div class="wr-try-bar">
+          <input id="tryRoseWebsite" name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com" required maxlength="2048" aria-describedby="tryRoseNote">
+          <button type="submit">Demo my website</button>
+        </div>
+        <p id="tryRoseNote">Enter your website to try a personalized Rose demo. Nothing is installed.</p>
+      </form>
       <div class="r2-hero-showcase rose-reveal" id="roseShowcase">
       <div class="rose-reveal__stage" role="img" aria-label="Rose 2.0 compact voice interfaces in seven configurable orb palettes">
         <svg class="rose-reveal__arch" viewBox="0 0 1000 380" preserveAspectRatio="none" aria-hidden="true"><path d="M 85 315 C 130 72, 369 20, 500 20 C 685 20, 890 90, 927 315"/></svg>
@@ -204,14 +218,7 @@
       <p class="rose-reveal__eyebrow">Rose 2.0, made yours</p>
       <h2 id="roseRevealTitle">One orb. Your own character.</h2>
       <span id="mockup" aria-hidden="true"></span>
-      <form class="wr-try-form" id="try-rose" action="https://wildroseautomations.ca/ai-tool-mockup-final.html" method="get">
-        <label for="tryRoseWebsite">Try Rose 2.0 on your website</label>
-        <div class="wr-try-bar">
-          <input id="tryRoseWebsite" name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com" required maxlength="2048" aria-describedby="tryRoseNote">
-          <button type="submit">Build my preview</button>
-        </div>
-        <p id="tryRoseNote">Enter a public website address. Your preview appears below on this page; nothing is installed.</p>
-      </form>
+
       <div class="wr-site-widget" id="liveRoseVoice"></div>
       <p class="r2-demo-note">Try voice or text. Microphone access starts only when you call.</p>
       <section class="wr-inline-preview" id="roseSitePreview" aria-label="Rose website preview" hidden>
