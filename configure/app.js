@@ -360,7 +360,7 @@ form.addEventListener('submit', async event => {
   button.disabled = true; button.textContent = 'Reading website…';
   if (scannedWebsite !== website) scanPromise = scanWebsite(website);
   if (scanPromise) await scanPromise;
-  button.disabled = false; button.textContent = 'Scan website →';
+  button.disabled = false; button.textContent = 'Create preview ↗';
   if (!scanReady()) { status.textContent='Rose needs a saved website scan before setup can continue. Try again.'; status.className='scan-status show warn'; return; }
   ensureDefaults(); mountRose(); applyRosePreview();
   if (!fromDemo) { const next = new URL(location.href); next.searchParams.set('website', website); history.replaceState(null, '', next); }
