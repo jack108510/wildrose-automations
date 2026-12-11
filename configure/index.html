@@ -7,10 +7,11 @@
   <title>Configure Rose 2.0 · Wildrose Automations</title>
   <meta name="description" content="Connect your website, review Rose's scan, and test the agent.">
   <link rel="icon" href="https://wildroseautomations.ca/logos/wildrose.png">
-  <link rel="stylesheet" href="styles.css?v=20261015-1">
+  <link rel="stylesheet" href="styles.css?v=rose2-finish-20261211">
   <script defer src="../rose-funnel-client.js?v=3" data-api-base="https://rose-publisher.wildeautomations.com"></script>
   <script defer src="app.js?v=20261015-reachr"></script>
-<link rel="stylesheet" href="../rose-2/setup.css?v=orange-1">
+<link rel="stylesheet" href="../rose-2/motion-orb.css">
+<script type="module" src="welcome.js?v=rose2-finish-20261211"></script>
 </head>
 <body>
   <header class="top">
@@ -22,12 +23,13 @@
   <main class="shell">
     <div class="setup-intro">
       <div class="heading">
-        <h1>Configure <span>Rose 2.0</span></h1>
-        <p>Enter your website. Review what Rose finds, then try the agent before choosing a plan.</p>
+        <p class="setup-eyebrow">Rose 2.0 · Configure your agent</p>
+        <h1>Make Rose <span>yours.</span></h1>
+        <p>Start with your website. Shape your agent, try a conversation, then choose a plan.</p>
       </div>
       <nav class="progress" aria-label="Setup progress">
-        <span data-progress="1" class="current"><i>01</i><b>Review website</b></span>
-        <span data-progress="2"><i>02</i><b>Test Rose</b></span>
+        <span data-progress="1" class="current"><i>01</i><b>Your website</b></span>
+        <span data-progress="2"><i>02</i><b>Your Rose</b></span>
         <span data-progress="3"><i>03</i><b>Plan &amp; account</b></span>
       </nav>
     </div>
@@ -37,7 +39,7 @@
         <h2 class="step-title" id="businessHeading">Your website</h2>
         <p class="step-note">Rose reads public pages. You can correct its findings before continuing.</p>
         <form id="businessForm" class="fields">
-          <label class="field">Website URL<input id="website" type="text" inputmode="url" autocomplete="url" placeholder="https://yourbusiness.com" required><small>Rose scans public pages on this website.</small></label>
+          <label class="field">Website URL<input id="website" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" required><small>Rose scans public pages on this website.</small></label>
           <div id="scanStatus" class="scan-status" role="status" aria-live="polite"></div>
           <div class="actions"><a class="back" href="https://wildroseautomations.ca/">← About Rose</a><button class="primary" type="submit" id="scanButton">Scan website <span aria-hidden="true">→</span></button></div>
         </form>
@@ -90,6 +92,12 @@
         </form>
       </section>
     </div>
+    <aside class="setup-welcome" aria-label="Rose appearance preview">
+      <div class="setup-orb" id="setupOrb" aria-hidden="true"></div>
+      <p class="welcome-label">Your next front desk</p>
+      <h2>Made for your business.</h2>
+      <p>Add your website to build Rose’s knowledge, then try voice and chat.</p>
+    </aside>
     <aside class="preview" id="rosePreview" aria-label="Try Rose" hidden>
       <div class="preview-head"><div class="preview-mark" aria-hidden="true">✦</div><div><b>Meet your Rose agent</b><small id="previewSite">Built from your website</small></div><span class="preview-live" id="previewLive" hidden>PREVIEW</span></div>
       <p class="live-note" id="previewStatus" role="status">Loading the preview…</p>
