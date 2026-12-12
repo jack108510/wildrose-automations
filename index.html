@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="rose-appearance.css?v=calm-1">
   <link rel="stylesheet" href="demo-layout.css?v=homepage-buy-cta-1">
   <link rel="stylesheet" href="rose-reveal.css?v=inline-preview-1">
-  <link rel="stylesheet" href="rose-2/site.css?v=hero-seven-1">
+  <link rel="stylesheet" href="rose-2/site.css?v=pricing-20261212">
   <style>
     .wr-site-hero .wr-hero-demo{width:min(660px,100%);margin:28px auto 0;position:relative;z-index:3;scroll-margin-top:110px;text-align:left}
     .wr-hero-demo label{display:block;margin-bottom:10px;color:#eecab8;font-size:14px;font-weight:600}
@@ -33,7 +33,7 @@
   <nav class="wr-site-nav" aria-label="Wildrose navigation">
     <div class="wr-site-wrap">
       <a class="wr-site-brand" href="https://wildroseautomations.ca/"><img src="https://wildroseautomations.ca/logos/wildrose.png" width="36" height="36" alt="">Wildrose</a>
-      <div class="wr-site-links"><a href="#try-rose">Meet Rose 2.0</a></div>
+      <div class="wr-site-links"><a href="#try-rose">Meet Rose 2.0</a><a href="#pricing">Pricing</a></div>
       <div class="wr-site-actions">
         <a class="wr-site-login" href="https://workground.wildroseautomations.ca/login.html">Login</a>
         <a class="wr-site-buy" href="https://wildroseautomations.ca/configure/">Configure Rose 2.0</a>
@@ -51,7 +51,7 @@
           <input id="tryRoseWebsite" name="website" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com" required maxlength="2048" aria-describedby="tryRoseNote">
           <button type="submit">Demo my website</button>
         </div>
-        <p id="tryRoseNote">Enter your website to try a personalized Rose demo. Nothing is installed.</p>
+        <p id="tryRoseNote">Try a personalized demo. Nothing is installed. <a href="#pricing">Plans from CA$39/month →</a></p>
       </form>
       <div class="r2-hero-showcase rose-reveal" id="roseShowcase">
       <div class="rose-reveal__stage" role="img" aria-label="Rose 2.0 compact voice interfaces in seven configurable orb palettes">
@@ -63,6 +63,16 @@
     </div>
   </section>
   <main class="shell">
+    <section class="r2-pricing" id="pricing" aria-labelledby="pricingTitle">
+      <div class="r2-pricing-intro"><p class="r2-kicker">Plans &amp; pricing</p><h2 id="pricingTitle">Simple monthly pricing.</h2><p>Design and try your Rose for free. Choose a plan when you’re ready to put it on your website.</p></div>
+      <div class="r2-price-grid">
+        <article class="r2-price-card" aria-labelledby="basicTitle"><div><h3 id="basicTitle">Basic</h3><p>For your website’s everyday conversations.</p></div><p class="r2-price"><span>CA$</span>39<small>/ month</small></p><ul><li>75 voice minutes each month</li><li>AI voice and text chat</li><li>Your website knowledge and branding</li><li>Edit your agent in Workground</li></ul><a class="r2-price-action" href="/configure/?plan=basic">Design with Basic <span aria-hidden="true">→</span></a></article>
+        <article class="r2-price-card r2-price-card-pro" aria-labelledby="proTitle"><div><h3 id="proTitle">Pro</h3><p>More time for voice conversations.</p></div><p class="r2-price"><span>CA$</span>129<small>/ month</small></p><ul><li>275 voice minutes each month</li><li>AI voice and text chat</li><li>Your website knowledge and branding</li><li>Edit your agent in Workground</li></ul><a class="r2-price-action" href="/configure/?plan=pro">Design with Pro <span aria-hidden="true">→</span></a></article>
+      </div>
+      <p class="r2-price-note">All prices in Canadian dollars. Extra voice minutes are CA$0.29/minute. Custom integrations are quoted separately.</p>
+      <p class="r2-price-assurance">No payment needed to design and try Rose.</p>
+    </section>
+
     <section class="r2-introduction" aria-labelledby="rose2Details">
       <p class="r2-kicker">A new way to meet your customers</p>
       <h2 id="rose2Details">Small presence.<br>More room for conversation.</h2>
@@ -156,7 +166,7 @@
       });
     })();
   </script>
-<footer class="r2-footer"><a href="/">Wildrose · Rose 2.0</a><nav aria-label="Footer"><a href="/configure/">Get started</a><a href="/rose-connectors/">Rose Designer</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:jack@wildroseautomations.ca">Contact</a></nav></footer>
+<footer class="r2-footer"><a href="/">Wildrose · Rose 2.0</a><nav aria-label="Footer"><a href="#pricing">Pricing</a><a href="/configure/">Get started</a><a href="/rose-connectors/">Rose Designer</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:jack@wildroseautomations.ca">Contact</a></nav></footer>
 
 
 </body>

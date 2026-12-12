@@ -49,10 +49,11 @@ function updateScanEvidence() {
   const card = document.getElementById('scanEvidence');
   const ready = scanReady();
   card.hidden = !ready;
+  document.body.classList.toggle('has-scan', ready);
   document.getElementById('knowledgeEmpty').hidden = ready;
   const next = document.getElementById('toCheckout');
   next.disabled = scanValidating;
-  next.innerHTML = scanValidating ? 'Checking website…' : 'Review plans <span aria-hidden="true">→</span>';
+  next.innerHTML = scanValidating ? 'Checking website…' : 'Choose a plan <span aria-hidden="true">→</span>';
   if (ready) {
     document.getElementById('scanEvidenceSite').textContent = new URL(scannedWebsite).hostname;
     document.getElementById('scanEvidenceSummary').textContent = (lastScan.description || lastScan.summary || 'Rose found the website and saved its scan.').slice(0, 300);
@@ -89,6 +90,7 @@ function showStep(number) {
     const n = Number(item.dataset.progress);
     item.classList.toggle('current', n === number);
     item.classList.toggle('done', n < number);
+    item.setAttribute('aria-current', n === number ? 'step' : 'false');
   });
   const heading = number === 2 ? document.getElementById('agentIdentityHeading') : steps[number].querySelector('h2');
   heading.setAttribute('tabindex', '-1');
@@ -372,7 +374,7 @@ form.addEventListener('submit', async event => {
   button.disabled = true; button.textContent = 'Reading website…';
   if (scannedWebsite !== website) scanPromise = scanWebsite(website);
   if (scanPromise) await scanPromise;
-  button.disabled = false; button.textContent = 'Scan website →';
+  button.disabled = false; button.textContent = 'Build my Rose →';
   if (!scanReady()) { status.textContent='Rose needs a saved website scan before setup can continue. Try again.'; status.className='scan-status show warn'; return; }
   ensureDefaults(); mountRose(); applyRosePreview();
   if (!fromDemo) { const next = new URL(location.href); next.searchParams.set('website', website); history.replaceState(null, '', next); }

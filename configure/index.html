@@ -8,9 +8,9 @@
 <title>Configure Rose 2.0 · Wildrose Automations</title>
 <meta content="Connect your website, review Rose's scan, and test the agent." name="description"/>
 <link href="https://wildroseautomations.ca/logos/wildrose.png" rel="icon"/>
-<link href="styles.css?v=editor-20261211" rel="stylesheet"/>
+<link href="styles.css?v=clean-pricing-20261212" rel="stylesheet"/>
 <script data-api-base="https://rose-publisher.wildeautomations.com" defer="" src="../rose-funnel-client.js?v=3"></script>
-<script defer="" src="app.js?v=preview-checkout-20261212"></script>
+<script defer="" src="app.js?v=clean-pricing-20261212"></script>
 <link href="../rose-2/motion-orb.css" rel="stylesheet"/>
 <script src="welcome.js?v=product-20261211" type="module"></script>
 </head>
@@ -18,43 +18,37 @@
 <header class="top">
 <div class="top-inner">
 <a aria-label="Wildrose Automations home" class="brand" href="https://wildroseautomations.ca/"><img alt="" src="https://wildroseautomations.ca/logos/wildrose.png"/><span class="brand-text"><strong>Rose 2.0</strong><small>by Wildrose Automations</small></span></a>
-<div class="top-links"><a href="https://wildroseautomations.ca/">About Rose 2.0</a><a href="mailto:jack@wildroseautomations.ca?subject=Rose%20setup%20help">Contact support</a></div>
+<div class="top-links"><a href="/#pricing">Pricing</a><a href="mailto:jack@wildroseautomations.ca?subject=Rose%20setup%20help">Contact support</a></div>
 </div>
 </header>
 <main class="shell">
-<div class="setup-intro"><div class="editor-title"><h1>Rose configurator</h1><p>Configure your agent. Test changes in the preview.</p></div><div class="editor-header-actions"><a class="quiet-button" href="#previewRail">Preview</a><button class="primary" id="reviewPlans" type="button">Review plans →</button></div><nav aria-hidden="true" aria-label="Setup progress" class="progress" hidden="">
-<span class="current" data-progress="1"><i>01</i><b>Your website</b></span>
-<span data-progress="2"><i>02</i><b>Your Rose</b></span>
-<span data-progress="3"><i>03</i><b>Plan &amp; account</b></span>
-</nav></div><nav aria-label="Agent settings" class="editor-nav"><span class="editor-nav-label">SETTINGS</span><a data-editor-target="businessStep" href="#businessStep">Website</a><a data-editor-target="agentIdentity" href="#agentIdentity">Agent</a><a data-editor-target="agentKnowledge" href="#agentKnowledge">Knowledge</a><a data-editor-target="agentBehavior" href="#agentBehavior">Behavior</a><a data-editor-target="agentAppearance" href="#agentAppearance">Appearance</a><span class="editor-nav-label">ACCOUNT</span><button id="reviewPlansNav" type="button">Plan &amp; account</button></nav>
+<div class="setup-intro"><div class="editor-title"><p class="setup-eyebrow">Your website. Your Rose.</p><h1>Make Rose yours.</h1><p>Start with your website. Try your agent before choosing a plan.</p><nav aria-label="Setup progress" class="progress"><span aria-current="step" class="current" data-progress="1"><i>1</i><b>Website</b></span><span data-progress="2"><i>2</i><b>Make it yours</b></span><span data-progress="3"><i>3</i><b>Activate</b></span></nav></div><div class="editor-header-actions"><a class="pricing-link" href="/#pricing">From CA$39/month <span>See pricing ↗</span></a><a class="quiet-button" href="#previewRail">Try your preview</a><button class="quiet-button" id="reviewPlans" type="button">Choose a plan →</button></div></div><nav aria-label="Agent settings" class="editor-nav"><span class="editor-nav-label">SETTINGS</span><a data-editor-target="businessStep" href="#businessStep">Website</a><a data-editor-target="agentIdentity" href="#agentIdentity">Agent</a><a data-editor-target="agentKnowledge" href="#agentKnowledge">Knowledge</a><a data-editor-target="agentBehavior" href="#agentBehavior">Behavior</a><a data-editor-target="agentAppearance" href="#agentAppearance">Appearance</a><span class="editor-nav-label">ACCOUNT</span><button id="reviewPlansNav" type="button">Plan &amp; account</button></nav>
 <div class="configuration">
 <section aria-labelledby="businessHeading" class="panel step editor-card" id="businessStep">
-
-<h2 class="step-title" id="businessHeading">Website</h2>
-<p class="step-note">Scan your website to give Rose a starting knowledge base.</p>
+<h2 class="step-title" id="businessHeading">Start with your website</h2>
+<p class="step-note">Rose reads your public pages and builds a first preview.</p>
 <form class="fields website-form" id="businessForm">
 <label class="website-label" for="website">Your website</label>
-<div class="website-entry"><input aria-describedby="websiteHint" autocomplete="url" id="website" inputmode="url" placeholder="yourbusiness.com" required="" type="text"/><button class="primary" id="scanButton" type="submit">Scan website →</button></div>
-<p class="website-hint" id="websiteHint">Public HTTPS websites only. Scanning does not install Rose.</p>
+<div class="website-entry"><input aria-describedby="websiteHint" autocomplete="url" id="website" inputmode="url" placeholder="yourbusiness.com" required="" type="text"/><button class="primary" id="scanButton" type="submit">Build my Rose →</button></div>
+<p class="website-hint" id="websiteHint">Free to preview. Scanning won’t install anything on your site.</p>
 <div aria-live="polite" class="scan-status" id="scanStatus" role="status"></div>
 </form>
 </section>
-<section aria-labelledby="agentHeading" class="panel step" id="agentStep"><h2 class="screen-reader" id="agentHeading">Agent settings</h2><section aria-labelledby="agentIdentityHeading" class="editor-card" id="agentIdentity"><div class="editor-card-head"><h3 id="agentIdentityHeading">Agent</h3><p>Set the business identity and the message visitors see first.</p></div><div class="identity-fields"><label class="field">Business name<input autocomplete="organization" id="businessName" placeholder="Your business name"/></label><label class="field">Agent name<input autocomplete="off" id="agentName" maxlength="80"/></label></div><label class="field">First message<textarea id="greeting" maxlength="600"></textarea></label></section><section aria-labelledby="agentKnowledgeHeading" class="editor-card" id="agentKnowledge"><div class="editor-card-head"><h3 id="agentKnowledgeHeading">Knowledge</h3><p>Review website sources, add business facts, and correct anything Rose should know.</p></div><p class="knowledge-empty" id="knowledgeEmpty">Scan a website to load its knowledge and source pages.</p><div class="scan-evidence" hidden="" id="scanEvidence">
+<section aria-labelledby="agentHeading" class="panel step" id="agentStep"><h2 class="screen-reader" id="agentHeading">Agent settings</h2><section aria-labelledby="agentIdentityHeading" class="editor-card" id="agentIdentity"><div class="editor-card-head"><h3 id="agentIdentityHeading">Make it yours</h3><p>Give your assistant a name and a first hello.</p></div><div class="identity-fields"><label class="field">Business name<input autocomplete="organization" id="businessName" placeholder="Your business name"/></label><label class="field">Agent name<input autocomplete="off" id="agentName" maxlength="80"/></label></div><label class="field">First message<textarea id="greeting" maxlength="600"></textarea></label></section><section aria-labelledby="agentAppearanceHeading" class="editor-card" id="agentAppearance"><div class="editor-card-head"><h3 id="agentAppearanceHeading">Your look</h3><p>Choose an accent color. See it change in the preview.</p></div><div aria-label="Agent accent color" class="colors" role="group"><button aria-label="Orange" aria-pressed="true" class="color" data-color="#f15a29" style="--choice:#f15a29" type="button"><i></i></button><button aria-label="Green" aria-pressed="false" class="color" data-color="#287d68" style="--choice:#287d68" type="button"><i></i></button><button aria-label="Blue" aria-pressed="false" class="color" data-color="#355d9d" style="--choice:#355d9d" type="button"><i></i></button><button aria-label="Purple" aria-pressed="false" class="color" data-color="#7b4e9b" style="--choice:#7b4e9b" type="button"><i></i></button></div><div class="custom-color"><label for="brandColorPicker">Custom color</label><input aria-label="Choose an exact accent color" id="brandColorPicker" type="color" value="#f15a29"/><label class="field" for="brandColorHex">Hex value<input autocomplete="off" id="brandColorHex" maxlength="7" pattern="#[A-Fa-f0-9]{6}" placeholder="#ff5722" required="" spellcheck="false" type="text" value="#f15a29"/></label></div></section><details aria-labelledby="agentKnowledgeHeading" class="editor-card editor-disclosure" id="agentKnowledge"><summary><span><strong id="agentKnowledgeHeading">Website knowledge</strong><small>Review what Rose learned and add corrections.</small></span><span aria-hidden="true" class="disclosure-icon">+</span></summary><div class="disclosure-body"><p class="knowledge-empty" id="knowledgeEmpty">Scan a website to load its knowledge and source pages.</p><div class="scan-evidence" hidden="" id="scanEvidence">
 <div class="scan-evidence-top"><span aria-hidden="true" class="evidence-icon">✓</span><div><strong>What Rose learned</strong><small id="scanEvidenceSite"></small></div><button class="text-button" data-back="1" type="button">Change site</button></div>
 <p id="scanEvidenceSummary"></p>
 <div aria-label="Pages Rose read" class="scan-sources" id="scanSources"></div>
-
-</div><label class="field" for="businessFactsCorrection">Business facts and corrections<textarea id="businessFactsCorrection" maxlength="1200" placeholder="For example: We serve Halifax and Dartmouth only. We do not offer emergency service."></textarea><small>Your correction takes priority over the website scan in the preview and Workground.</small></label></section><section aria-labelledby="agentBehaviorHeading" class="editor-card" id="agentBehavior"><div class="editor-card-head"><h3 id="agentBehaviorHeading">Behavior</h3><p>Choose what Rose helps with and how it responds.</p></div><div class="subhead">Conversation goals</div><div aria-label="Agent goals" class="goals" role="group">
+</div><label class="field" for="businessFactsCorrection">Business facts and corrections<textarea id="businessFactsCorrection" maxlength="1200" placeholder="For example: We serve Halifax and Dartmouth only. We do not offer emergency service."></textarea><small>Your correction takes priority over the website scan in the preview and Workground.</small></label></div></details><details aria-labelledby="agentBehaviorHeading" class="editor-card editor-disclosure" id="agentBehavior"><summary><span><strong id="agentBehaviorHeading">Conversation settings</strong><small>Choose goals and how Rose speaks.</small></span><span aria-hidden="true" class="disclosure-icon">+</span></summary><div class="disclosure-body"><div class="subhead">Conversation goals</div><div aria-label="Agent goals" class="goals" role="group">
 <button aria-pressed="true" class="goal" data-goal="answer_questions" type="button">Answer questions</button>
 <button aria-pressed="true" class="goal" data-goal="capture_leads" type="button">Collect contact details</button>
 <button aria-pressed="false" class="goal" data-goal="quote_requests" type="button">Handle quote requests</button>
 <button aria-pressed="false" class="goal" data-goal="booking_requests" type="button">Handle booking requests</button>
 <button aria-pressed="false" class="goal" data-goal="product_guidance" type="button">Guide product choices</button>
-</div><div class="subhead">Response tone</div><div aria-label="Agent tone" class="tone-row" role="group"><button aria-pressed="true" class="tone" data-tone="friendly" type="button">Friendly</button><button aria-pressed="false" class="tone" data-tone="professional" type="button">Professional</button><button aria-pressed="false" class="tone" data-tone="concise" type="button">Concise</button></div></section><section aria-labelledby="agentAppearanceHeading" class="editor-card" id="agentAppearance"><div class="editor-card-head"><h3 id="agentAppearanceHeading">Appearance</h3><p>Set the accent color used by the agent preview.</p></div><div aria-label="Agent accent color" class="colors" role="group"><button aria-label="Orange" aria-pressed="true" class="color" data-color="#f15a29" style="--choice:#f15a29" type="button"><i></i></button><button aria-label="Green" aria-pressed="false" class="color" data-color="#287d68" style="--choice:#287d68" type="button"><i></i></button><button aria-label="Blue" aria-pressed="false" class="color" data-color="#355d9d" style="--choice:#355d9d" type="button"><i></i></button><button aria-label="Purple" aria-pressed="false" class="color" data-color="#7b4e9b" style="--choice:#7b4e9b" type="button"><i></i></button></div><div class="custom-color"><label for="brandColorPicker">Custom color</label><input aria-label="Choose an exact accent color" id="brandColorPicker" type="color" value="#f15a29"/><label class="field" for="brandColorHex">Hex value<input autocomplete="off" id="brandColorHex" required maxlength="7" pattern="#[A-Fa-f0-9]{6}" placeholder="#ff5722" spellcheck="false" type="text" value="#f15a29"/></label></div></section><button class="back try-preview" id="tryPreview" type="button">Try Rose ↓</button><p class="error" id="agentError" role="alert"></p><div class="actions"><button class="back" data-back="1" type="button">↑ Website</button><button class="primary" id="toCheckout" type="button">Review plans <span aria-hidden="true">→</span></button></div></section>
+</div><div class="subhead">Response tone</div><div aria-label="Agent tone" class="tone-row" role="group"><button aria-pressed="true" class="tone" data-tone="friendly" type="button">Friendly</button><button aria-pressed="false" class="tone" data-tone="professional" type="button">Professional</button><button aria-pressed="false" class="tone" data-tone="concise" type="button">Concise</button></div></div></details><button class="back try-preview" id="tryPreview" type="button">Try Rose ↓</button><p class="error" id="agentError" role="alert"></p><div class="actions"><button class="back" data-back="1" type="button">↑ Website</button><button class="primary" id="toCheckout" type="button">Choose a plan →</button></div></section>
 <section aria-labelledby="checkoutHeading" class="panel step editor-card" hidden="" id="checkoutStep">
 <div class="section-kicker">Plan &amp; account</div>
 <h2 class="step-title" id="checkoutHeading">Choose your plan</h2>
-<p class="step-note">Your website scan and agent choices will carry into Workground after checkout.</p>
+<p class="step-note">Your agent is ready to come with you. Review your plan before secure checkout.</p>
 <div aria-label="Rose plan" class="plans" role="group">
 <button aria-pressed="false" class="plan" data-plan="Rose Basic — CA$39/mo" type="button"><span class="plan-top"><strong>Basic</strong><span aria-hidden="true" class="plan-check">✓</span></span><b>CA$39 <small>/ month</small></b><small>75 voice minutes each month</small></button>
 <button aria-pressed="true" class="plan" data-plan="Rose Pro — CA$129/mo" type="button"><span class="plan-top"><strong>Pro</strong><span aria-hidden="true" class="plan-check">✓</span></span><b>CA$129 <small>/ month</small></b><small>275 voice minutes each month</small></button>
@@ -70,10 +64,10 @@
 <p class="fine">Square handles payment. Review the final amount before paying. Read our <a href="https://wildroseautomations.ca/terms.html">terms</a> and <a href="https://wildroseautomations.ca/privacy.html">privacy policy</a>.</p>
 </form>
 </section>
-</div><div class="preview-rail" id="previewRail"><div class="rail-heading"><h2>Agent preview</h2><span>Voice &amp; chat</span></div><aside aria-label="Rose appearance preview" class="setup-welcome">
+</div><div class="preview-rail" id="previewRail"><div class="rail-heading"><h2>Your Rose</h2><span>Voice &amp; chat</span></div><aside aria-label="Rose appearance preview" class="setup-welcome">
 <div aria-hidden="true" class="setup-orb" id="setupOrb"></div>
-<p class="welcome-label">Preview unavailable until website scan</p>
-<p>Scan your website to test this agent. The preview opens on the orb.</p>
+<p class="welcome-label">Your first preview starts here</p>
+<p>Add your website to try Rose with your own business knowledge.</p>
 </aside><aside aria-label="Try Rose" class="preview" hidden="" id="rosePreview">
 <div class="preview-head"><div aria-hidden="true" class="preview-mark">✦</div><div><b>Meet your Rose agent</b><small id="previewSite">Built from your website</small></div><span class="preview-live" hidden="" id="previewLive">PREVIEW</span></div>
 <p class="live-note" id="previewStatus" role="status">Scan your website to start testing.</p>
@@ -81,8 +75,6 @@
 <div id="rose-workground-widget"></div>
 <p class="preview-foot" hidden="" id="previewFoot">Preview conversations are not sent to the business. Changes apply to this preview.</p>
 </aside></div>
-
-
 </main>
 <footer class="site-footer"><span>Rose by Wildrose Automations</span><div><a href="https://wildroseautomations.ca/privacy.html">Privacy</a><a href="https://wildroseautomations.ca/terms.html">Terms</a><a href="mailto:jack@wildroseautomations.ca?subject=Rose%20setup%20help">jack@wildroseautomations.ca</a></div></footer>
 </body>
