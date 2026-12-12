@@ -12,13 +12,19 @@
 @media(max-width:420px){.shell{width:calc(100% - 28px)}.top-inner,.site-footer{width:calc(100% - 28px)}.top-links{gap:15px}.top-links a{font-size:11px}.top-links a:last-child{display:none}.brand-text small{font-size:9px}.editor-title h1{font-size:33px}.editor-card{padding:19px 17px}.editor-disclosure{padding:0}.editor-disclosure summary{padding:20px 17px}.disclosure-body{padding:0 17px 20px}.website-entry{flex-direction:column;padding:5px}.website-entry input{width:100%;font-size:16px;padding:12px}.website-entry button{width:100%;font-size:12px}.identity-fields{grid-template-columns:1fr;gap:17px}.field input,.field textarea{font-size:16px}.custom-color{gap:10px}.custom-color>.field{max-width:120px}.goals{grid-template-columns:1fr}.plans{gap:9px}.plan{padding:18px 12px}.plan>b{font-size:26px}.plan b small{display:block;margin-top:4px}.actions{gap:10px}.actions button,.actions a{padding:12px;font-size:11px}.actions .back{padding-left:0}.preview-rail{padding:23px 15px}.progress{gap:13px}.progress b{font-size:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-/* Slow orange mist stays behind the interface, clipped to the viewport. */
-body{position:relative;isolation:isolate;min-height:100svh;background:#fffaf6}
-.config-mist{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict;background:linear-gradient(135deg,#fffdfb 10%,#fff7ef 55%,#fffaf7)}
-.config-mist::before,.config-mist::after{content:"";position:absolute;inset:-20%;pointer-events:none;will-change:transform;filter:blur(42px)}
-.config-mist::before{background:radial-gradient(ellipse 65% 23% at 12% 35%,#ff572233 0%,#ff9a5e21 42%,transparent 74%),radial-gradient(ellipse 48% 30% at 88% 67%,#ff864a36 0%,#ffc79826 42%,transparent 76%),radial-gradient(ellipse 50% 19% at 37% 95%,#ffb05d30,transparent 75%);animation:rose-mist-drift 30s ease-in-out infinite alternate}
-.config-mist::after{background:radial-gradient(ellipse 55% 16% at 55% 22%,#ffab7838 0%,transparent 74%),radial-gradient(ellipse 70% 20% at 24% 72%,#ff7b4329 0%,#ffd9a832 46%,transparent 76%);opacity:.85;animation:rose-mist-wave 38s ease-in-out infinite alternate}
-@keyframes rose-mist-drift{0%{transform:translate3d(-3%,-2%,0) rotate(-8deg) scale(1.02)}50%{transform:translate3d(2%,3%,0) rotate(-1deg) scale(1.08)}100%{transform:translate3d(5%,-1%,0) rotate(7deg) scale(1.04)}}
-@keyframes rose-mist-wave{0%{transform:translate3d(4%,3%,0) rotate(9deg) scale(1.06)}50%{transform:translate3d(-2%,-3%,0) rotate(1deg) scale(1.02)}100%{transform:translate3d(-5%,2%,0) rotate(-7deg) scale(1.1)}}
-@media(max-width:600px){.config-mist::before,.config-mist::after{inset:-14% -24%;filter:blur(28px)}}
-@media(prefers-reduced-motion:reduce){.config-mist::before,.config-mist::after{animation:none;will-change:auto}}
+/* Flowing orange mist stays behind the interface, clipped to the viewport. */
+body{position:relative;isolation:isolate;min-height:100svh;background:#fff0e3}
+.config-mist{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict;background:linear-gradient(140deg,#fff2de 8%,#ffe2ce 52%,#fff4e6)}
+.config-mist::before,.config-mist::after{content:"";position:absolute;inset:-22%;pointer-events:none;will-change:transform;filter:blur(32px)}
+.config-mist::before{background:radial-gradient(ellipse 60% 25% at 4% 38%,#ff57229e 0%,#ff8b4c78 40%,transparent 74%),radial-gradient(ellipse 50% 33% at 94% 76%,#ff6e2b96 0%,#ffbb7773 43%,transparent 76%),radial-gradient(ellipse 50% 21% at 36% 100%,#ff9b5080,transparent 75%);animation:rose-mist-drift 14s ease-in-out -5s infinite alternate}
+.config-mist::after{background:radial-gradient(ellipse 52% 18% at 66% 17%,#ffab7887 0%,transparent 74%),radial-gradient(ellipse 70% 22% at 20% 74%,#ff7b4369 0%,#ffd58c80 46%,transparent 76%);animation:rose-mist-wave 20s ease-in-out -11s infinite alternate}
+.mist-ribbon{position:absolute;top:24%;left:-25%;width:150%;height:52%;border-radius:50%;background:linear-gradient(110deg,#ff5722b3,#ffc26bb3 48%,#ff8e4599);-webkit-mask-image:radial-gradient(ellipse at center,transparent 39%,#000 54%,#000 67%,transparent 79%);mask-image:radial-gradient(ellipse at center,transparent 39%,#000 54%,#000 67%,transparent 79%);filter:blur(28px);will-change:transform;animation:rose-mist-ribbon 16s ease-in-out -7s infinite alternate}
+@keyframes rose-mist-drift{0%{transform:translate3d(-8%,-4%,0) rotate(-13deg) scale(1.02)}50%{transform:translate3d(4%,6%,0) rotate(1deg) scale(1.12)}100%{transform:translate3d(9%,-2%,0) rotate(12deg) scale(1.06)}}
+@keyframes rose-mist-wave{0%{transform:translate3d(8%,5%,0) rotate(15deg) scale(1.08)}50%{transform:translate3d(-3%,-5%,0) rotate(-2deg) scale(1.02)}100%{transform:translate3d(-9%,4%,0) rotate(-12deg) scale(1.14)}}
+@keyframes rose-mist-ribbon{0%{transform:translate3d(-5%,-18%,0) rotate(-18deg) scaleY(.8)}50%{transform:translate3d(3%,3%,0) rotate(-4deg) scaleY(1.12)}100%{transform:translate3d(7%,20%,0) rotate(12deg) scaleY(.9)}}
+.setup-intro{padding:28px 30px;border:1px solid #ffffffb3;border-radius:20px;background:#ffffffc7;backdrop-filter:blur(14px)}
+.site-footer{color:#65422f;border-top-color:#ffffff9c}.configuration .actions .back,.try-preview{color:#5c3f2b}
+@media(max-width:800px){.setup-intro{padding:24px}}
+@media(max-width:600px){.config-mist::before,.config-mist::after{inset:-16% -26%;filter:blur(24px)}.mist-ribbon{height:58%;filter:blur(25px)}}
+@media(max-width:420px){.setup-intro{padding:22px 18px}}
+@media(prefers-reduced-motion:reduce){.config-mist::before,.config-mist::after,.mist-ribbon{animation:none;will-change:auto}}
