@@ -3038,7 +3038,7 @@
       status.textContent = "Connecting…";
       const [{ RoseV3VoiceClient }, call] = await Promise.all([
 
-        import(rose2Website ? new URL("voice-client.js?v=2", rose2Base).href : `${String(cfg.apiBase || "").replace(/\/+$/, "")}/api/voice/start?module=voice&v=elevenlabs-1`),
+        import(rose2Website ? new URL("voice-client.js?v=preview-checkout-20261212", rose2Base).href : `${String(cfg.apiBase || "").replace(/\/+$/, "")}/api/voice/start?module=voice&v=elevenlabs-1`),
         api("/api/voice/start", { page: `${location.origin}${location.pathname}`, pageContext: currentPageContext(), businessId: cfg.businessId, ownerEmail: cfg.ownerEmail, businessName: cfg.businessName, website: cfg.website, businessContext: cfg.businessContext, services: cfg.services, partnerDelivery: cfg.partnerDelivery })
       ]);
       retellClient = new RoseV3VoiceClient(null, cfg.apiBase);

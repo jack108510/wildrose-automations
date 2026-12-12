@@ -1,5 +1,5 @@
 const API = 'https://wildrose-widget.wildeautomations.com';
-const WIDGET = 'https://wildroseautomations.ca/wildrose-widget-sandbox.js?v=orb-first-20261211';
+const WIDGET = 'https://wildroseautomations.ca/wildrose-widget-sandbox.js?v=preview-checkout-20261212';
 const params = new URLSearchParams(location.search);
 const fromDemo = params.get('from') === 'demo';
 window.wrFunnel?.('landing');
@@ -133,7 +133,7 @@ function liveContext() {
 function rememberDraft() {
   const website = currentWebsite();
   if (!website) return;
-  try { sessionStorage.setItem('roseConfiguratorDraft', JSON.stringify({website,businessName:businessName(),siteScanId,scan:lastScan,agentSetup:currentSetup(),savedAt:Date.now()})); } catch {}
+  try { sessionStorage.setItem('roseConfiguratorDraft', JSON.stringify({website,businessName:businessName(),siteScanId,scan:lastScan,agentSetup:currentSetup(),selectedPlan,agentContext:restoredAgentContext,sourcePreviewId:restoredPreview?.id||null,savedAt:Date.now()})); } catch {}
 }
 function applyRosePreview() {
   document.documentElement.style.setProperty('--accent', selectedColor);
@@ -282,7 +282,9 @@ let remembered = null;
 try { remembered = JSON.parse(sessionStorage.getItem('roseConfiguratorDraft') || 'null'); } catch {}
 let requestedWebsite = '';
 try { if (params.get('website')) requestedWebsite = websiteUrl(params.get('website')); } catch {}
-if (remembered && !fromDemo && requestedWebsite && remembered.website === requestedWebsite && Date.now() - remembered.savedAt < 60 * 60 * 1000) {
+let returningHandoff = false;
+try {const prior=JSON.parse(sessionStorage.getItem('rosePreviewHandoff')||'null');returningHandoff=Boolean(fromDemo&&remembered?.sourcePreviewId&&remembered.sourcePreviewId===prior?.id&&Date.parse(prior.expiresAt)>Date.now()&&Date.now()-remembered.savedAt<60*60*1000);}catch{}
+if (remembered && (!fromDemo || returningHandoff) && requestedWebsite && remembered.website === requestedWebsite && Date.now() - remembered.savedAt < 60 * 60 * 1000) {
   siteInput.value = remembered.website || siteInput.value;
   document.getElementById('businessName').value = remembered.businessName || businessName();
   document.getElementById('agentName').value = remembered.agentSetup?.assistantName || '';
@@ -290,8 +292,10 @@ if (remembered && !fromDemo && requestedWebsite && remembered.website === reques
   document.getElementById('businessFactsCorrection').value = remembered.agentSetup?.businessFactsCorrection || '';
   siteScanId = remembered.siteScanId || '';
   lastScan = remembered.scan || null;
+  restoredAgentContext = Array.isArray(remembered.agentContext) ? remembered.agentContext : null;
   scannedWebsite = siteScanId && lastScan ? remembered.website : '';
   if (Array.isArray(remembered.agentSetup?.goals)) document.querySelectorAll('[data-goal]').forEach(item => item.setAttribute('aria-pressed', String(remembered.agentSetup.goals.includes(item.dataset.goal))));
+  if((returningHandoff||!params.has('plan'))&&[...document.querySelectorAll('[data-plan]')].some(item=>item.dataset.plan===remembered.selectedPlan))selectedPlan=remembered.selectedPlan;
   selectedTone = remembered.agentSetup?.tone || selectedTone;
   colorChosen = Boolean(remembered.agentSetup?.color);
   setChosenColor(remembered.agentSetup?.color || selectedColor);
@@ -315,12 +319,13 @@ async function restoreAgentPreview(saved){
     document.getElementById('agentName').value=config.appearance.assistantName;
     document.getElementById('greeting').value=config.appearance.greetingMessage;
     document.getElementById('businessFactsCorrection').value=config.context.filter(n=>n.source==='owner correction').map(n=>n.text).join(' ');
-    selectedTone=config.settings.assistantTone||'friendly';colorChosen=true;setChosenColor(config.appearance.brandPrimary);
+    selectedTone=config.settings.assistantTone||'friendly';document.querySelectorAll('[data-tone]').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.tone===selectedTone)));if(Array.isArray(config.settings.configuredGoals))document.querySelectorAll('[data-goal]').forEach(item=>item.setAttribute('aria-pressed',String(config.settings.configuredGoals.includes(item.dataset.goal))));colorChosen=true;setChosenColor(config.appearance.brandPrimary);
     document.getElementById('scanStatus').textContent='Your tested agent draft is ready.';document.getElementById('scanStatus').className='scan-status show';
     updateScanEvidence();ensureDefaults();mountRose();applyRosePreview();showStep(2);
   } catch { scanPromise=scanWebsite(currentWebsite());await scanPromise; }
 }
-if(handoff){scanPromise=restoreAgentPreview(handoff);}
+if(handoff&&returningHandoff&&scanReady()){restoredPreview=handoff;ensureDefaults();mountRose();applyRosePreview();showStep(2);}
+else if(handoff){scanPromise=restoreAgentPreview(handoff);}
 else if (fromDemo && params.get('website') && params.get('business') && params.get('summary') && params.get('scanId')) {
   try {
     const website = websiteUrl(params.get('website'));
@@ -343,7 +348,7 @@ else if (fromDemo && params.get('website') && params.get('business') && params.g
 for (const button of document.querySelectorAll('[data-goal]')) button.addEventListener('click', () => { button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true')); updatePreview(); });
 for (const button of document.querySelectorAll('[data-tone]')) button.addEventListener('click', () => { selectedTone = button.dataset.tone; document.querySelectorAll('[data-tone]').forEach(item => item.setAttribute('aria-pressed', String(item === button))); updatePreview(); });
 document.querySelector('.colors').addEventListener('click', event => { const button = event.target.closest('[data-color]'); if (button) { colorChosen=true;setChosenColor(button.dataset.color); } });
-for (const button of document.querySelectorAll('[data-plan]')) button.addEventListener('click', () => { selectedPlan = button.dataset.plan; document.querySelectorAll('[data-plan]').forEach(item => item.setAttribute('aria-pressed', String(item === button))); });
+for (const button of document.querySelectorAll('[data-plan]')) button.addEventListener('click', () => { selectedPlan = button.dataset.plan; document.querySelectorAll('[data-plan]').forEach(item => item.setAttribute('aria-pressed', String(item === button))); rememberDraft(); });
 document.querySelectorAll('[data-plan]').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.plan === selectedPlan)));
 for (const button of document.querySelectorAll('[data-back]')) button.addEventListener('click', () => showStep(Number(button.dataset.back)));
 for (const id of ['agentName','greeting','businessName','businessFactsCorrection']) document.getElementById(id).addEventListener('input', updatePreview);
