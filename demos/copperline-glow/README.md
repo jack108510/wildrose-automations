@@ -9,10 +9,16 @@ Wildrose demo API; account credentials are never included in this repository.
 
 Try in Chat or on a call:
 
+- “How can I get a quote?”
+- “I’d like an estimate for brake repairs.”
 - “How can I see your services?”
 - “Where can I find brake service?”
 - “Where do I enter my first name?”
 - “Help me fill out the request service form.”
+
+Quote requests start the verified form guide and highlight its first field.
+Informational answers that mention the verified form can offer a “Show form”
+action without automatically moving the visitor.
 
 The form shows a local demonstration confirmation. It sends no service request
 and makes no booking or payment. This is a test release, not production sign-off
