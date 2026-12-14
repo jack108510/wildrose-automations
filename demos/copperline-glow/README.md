@@ -7,7 +7,10 @@ Rose 2.0 widget and Glow enabled. GitHub Pages serves these static files.
 Retell conversations and call-scoped transcript monitoring use an isolated
 Wildrose demo API; account credentials are never included in this repository.
 
-Try in Chat or on a call:
+In Chat, ask a question and wait for Rose’s answer. Click **Show me** beneath
+that answer to start the related Glow guidance. Each reply keeps its own action.
+
+Try these questions:
 
 - “How can I get a quote?”
 - “I’d like an estimate for brake repairs.”
@@ -16,9 +19,10 @@ Try in Chat or on a call:
 - “Where do I enter my first name?”
 - “Help me fill out the request service form.”
 
-Quote requests start the verified form guide and highlight its first field.
-Informational answers that mention the verified form can offer a “Show form”
-action without automatically moving the visitor.
+Chat answers wait for the Show me click before starting guidance. Quote
+questions lead to the form’s first field; services questions highlight the
+services section. Ambiguous targets offer a choice, and missing targets receive
+an honest message. Voice retains its existing guidance behavior.
 
 The form shows a local demonstration confirmation. It sends no service request
 and makes no booking or payment. This is a test release, not production sign-off
