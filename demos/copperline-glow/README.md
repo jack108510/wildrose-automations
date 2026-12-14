@@ -8,7 +8,7 @@ Retell conversations and call-scoped transcript monitoring use an isolated
 Wildrose demo API; account credentials are never included in this repository.
 
 In Chat, ask a question and wait for Rose’s answer. Click **Show me** beneath
-that answer to start the related Glow guidance. Each reply keeps its own action.
+that answer to start the related Glow guidance. Each relevant reply keeps its own action.
 
 Try these questions:
 
@@ -35,3 +35,9 @@ repeat desktop/mobile guidance, form completion, chat and voice checks.
 
 Car photo: Michael Barera, CC BY-SA 4.0; attribution retained on the page.
 The photo is served from the website's existing generated-assets directory.
+
+The guide now lives inside the Rose window: one current step, progress, and
+Focus/Pause/Stop controls. The former outside checklist is not displayed.
+Completed agent actions and manual guidance are separate: a backend-confirmed
+saved request ends a redundant guide. The demo has no live submission tool,
+so its service form remains a visitor-guided, local-only demonstration.
