@@ -119,7 +119,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between}
 .plan-name{font-size:16px;font-weight:700;margin-bottom:8px}
 .plan-price{font-size:48px;font-weight:800;letter-spacing:-2px;margin-bottom:4px}
 .plan-price span{font-size:16px;font-weight:400;color:var(--muted)}
-.rose-hero-widget{margin:54px auto 0;display:flex;justify-content:center;align-items:center;position:relative;width:min(460px,94vw);min-height:120px}.rose-hero-widget::before{content:'';position:absolute;inset:-22px -46px;border-radius:52px;background:radial-gradient(circle at 50% 50%,rgba(255,87,34,.22),transparent 58%);filter:blur(4px);pointer-events:none;transition:opacity .22s ease}.rose-hero-widget.corner-active::before{opacity:0}.rose-hero-widget > div{position:relative;z-index:1}
+.rose-hero-widget{margin:54px auto 0;display:flex;justify-content:center;align-items:center;position:relative;width:min(460px,94vw);min-height:560px}.rose-hero-widget::before{content:'';position:absolute;inset:-22px -46px;border-radius:52px;background:radial-gradient(circle at 50% 50%,rgba(255,87,34,.22),transparent 58%);filter:blur(4px);pointer-events:none;transition:opacity .22s ease}.rose-hero-widget.corner-active::before{opacity:0}.rose-hero-widget > div{position:relative;z-index:1}
 .plan-desc{font-size:14px;color:var(--muted);margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--line)}
 .plan ul{list-style:none;margin-bottom:28px}
 .plan ul li{font-size:14px;padding:10px 0;color:var(--ink);display:flex;align-items:flex-start;gap:10px}
@@ -221,15 +221,12 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 .wr-ai.inline.corner{animation:roseCornerIn .18s ease both}@keyframes roseCornerIn{from{opacity:.35;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
 .wr-ai.inline.corner{position:fixed!important;right:22px!important;bottom:22px!important;width:auto!important;margin:0!important;z-index:2147483000!important}
 .wr-ai.inline.corner:before{right:-26px!important;bottom:-26px!important;transform:none!important;width:176px!important;height:176px!important}
-#rose-hero-widget .wr-ai.inline .wr-fab{display:grid!important}
-#rose-hero-widget .wr-ai.inline:not(.corner) .wr-panel{display:none!important}
-#rose-hero-widget .wr-ai.inline:not(.corner) .wr-panel.open{display:grid!important}
-#rose-hero-widget .wr-ai.inline.corner.corner-open .wr-fab{display:none!important}
-#rose-hero-widget .wr-ai.inline:not(.corner).corner-open .wr-fab{display:none!important}
+.wr-ai.inline.corner .wr-fab{display:grid!important}
+.wr-ai.inline.corner.corner-open .wr-fab{display:none!important}
 .wr-ai.inline.corner .wr-close{display:grid!important}
 .wr-ai.inline.corner .wr-panel{position:absolute!important;right:0!important;bottom:0!important;display:none!important;width:min(382px,calc(100vw - 24px))!important;height:min(578px,calc(100vh - 24px))!important}
 .wr-ai.inline.corner .wr-panel.open{display:grid!important;animation:wrGlassIn .28s cubic-bezier(.18,.9,.2,1)!important}
-@media(max-width:520px){.rose-hero-widget{min-height:480px}.wr-ai.inline.corner{right:12px!important;bottom:12px!important}.wr-ai.inline.corner .wr-panel{width:min(340px,calc(100vw - 24px))!important;height:min(500px,calc(100dvh - 32px))!important}}
+@media(max-width:520px){.wr-ai.inline.corner{right:12px!important;bottom:12px!important}.wr-ai.inline.corner .wr-panel{width:calc(100vw - 24px)!important;height:min(620px,calc(100vh - 24px))!important}}
 /* END ROSE SCROLL-TO-CORNER BEHAVIOR */
 </style>
 <!-- Meta Pixel Code -->
@@ -261,8 +258,10 @@ window.wrTrack=function(name,params){
   try{
     if(window.fbq&&name){
       var map={
-        rose_checkout_lead_saved:"Lead",
+        rose_mockup_started:"Lead",
+        rose_mockup_submit:"Lead",
         rose_buy_clicked:"InitiateCheckout",
+        rose_checkout_lead_submit:"Lead",
         rose_onboarding_submit:"CompleteRegistration",
         rose_setup_submit_clicked:"CompleteRegistration",
         rose_setup_call_clicked:"Contact"
@@ -284,6 +283,7 @@ document.addEventListener("click",function(e){
 },true);
 document.addEventListener("submit",function(e){
   var id=e.target&&e.target.id;
+  if(id==="checkoutForm"||id==="roseLeadForm") window.wrTrack("rose_checkout_lead_submit");
   if(id==="onboardingForm") window.wrTrack("rose_onboarding_submit");
   if(id==="mockForm"||id==="heroForm") window.wrTrack("rose_mockup_submit");
 },true);
@@ -319,29 +319,6 @@ document.addEventListener("submit",function(e){
     <div class="rose-hero-widget" id="rose-hero-widget"></div>
   </div>
 </section>
-
-<section class="section section-light" id="mockup">
-  <div class="wrap">
-    <div class="eyebrow">Try Rose on your website</div>
-    <h2 class="sec-title">See the front desk <span class="serif">on your site.</span></h2>
-    <p class="sec-sub">Enter your website and build a preview of how Rose could answer questions and capture requests for your business.</p>
-    <a id="rose-preview-link" href="ai-tool-mockup-final.html" class="btn btn-orange">Build my Rose preview →</a>
-  </div>
-</section>
-<script>
-(function () {
-  var link = document.getElementById('rose-preview-link');
-  var url = new URL(link.href);
-  var inbound = new URLSearchParams(location.search);
-  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
-   'reachr_campaign', 'reachr_group', 'reachr_group_url', 'reachr_actor',
-   'reachr_attempt', 'reachr_job', 'amplr_job', 'amplr_group'].forEach(function (key) {
-    var value = inbound.get(key);
-    if (value) url.searchParams.set(key, value);
-  });
-  link.href = url.href;
-})();
-</script>
 
 <!-- $5.99 WEBSITES -->
 <section class="site-product" id="websites-599">
@@ -657,7 +634,15 @@ document.querySelectorAll('.faq-item').forEach(item=>{
     slot.classList.toggle('corner-active',corner);
     root.classList.toggle('corner',corner);
     root.classList.remove('corner-open');
-    root.querySelector('.wr-panel')?.classList.remove('open');
+    const panel=root.querySelector('.wr-panel');
+    const fab=root.querySelector('.wr-fab');
+    if(corner){
+      panel?.classList.remove('open');
+      if(fab) fab.style.display='grid';
+    }else{
+      panel?.classList.add('open');
+      if(fab) fab.style.display='none';
+    }
   }
   function syncRoseCorner(){
     const hero=document.querySelector('.rose-hero');
