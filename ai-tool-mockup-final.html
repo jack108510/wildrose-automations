@@ -8,7 +8,7 @@
 <meta name="description" content="Private Wildrose AI tool mockup preview.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbf7f1;--paper:#fff;--ink:#171411;--muted:#7c7168;--line:#eadfd2;--soft:#f4ece3;--orange:#ff5a1f;--orange2:#ff8a4a;--dark:#17130f;--shadow:0 24px 70px rgba(65,38,18,.12)}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at 50% -18%,#ffe0d0 0,transparent 35%),linear-gradient(180deg,#fffaf5,#f7efe6 66%,#fbf7f1);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}.wrap{max-width:1040px;margin:0 auto;padding:0 22px}.top{height:64px}.top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.035em}.brand img{width:32px;height:32px;border-radius:9px}.draft{font-size:13px;color:var(--muted);font-weight:700}.hero{padding:70px 0 24px;text-align:center;transition:.35s ease}.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.76);border-radius:999px;padding:8px 12px;color:#685d54;font-size:13px;font-weight:800}.dot{width:8px;height:8px;border-radius:50%;background:#24b46b}h1{font-size:clamp(43px,7vw,80px);letter-spacing:-.075em;line-height:.94;margin:18px auto 14px;max-width:900px}h1 span{color:var(--orange)}.sub{font-size:18px;line-height:1.55;color:var(--muted);max-width:680px;margin:0 auto 28px}.search-shell{max-width:860px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:9px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto;gap:8px}.search-shell input{border:0;outline:0;background:transparent;padding:18px 20px;font-size:23px;font-weight:800;color:var(--ink)}.search-shell input::placeholder{color:#b5aaa0}.btn{border:0;border-radius:20px;padding:16px 22px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s ease}.btn.primary{background:var(--orange);color:white;box-shadow:0 18px 44px rgba(255,90,31,.22)}.btn.primary:hover{transform:translateY(-1px);background:#f04e18}.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.micro{margin-top:14px;color:#8b8178;font-size:13px;font-weight:700}.mock-section{display:none;padding:28px 0 70px}.mock-section.show{display:block}.setup-mode .hero{padding-top:28px}.setup-mode .hero h1,.setup-mode .hero .sub,.setup-mode .hero .tag,.setup-mode .micro{display:none}.setup-mode .search-shell{max-width:900px;transform:translateY(-4px)}.loading-panel{display:none;background:#fff;border:1px solid var(--line);border-radius:34px;box-shadow:var(--shadow);padding:34px;min-height:520px;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}.scanning .loading-panel{display:flex}.loading-panel:before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at 50% 38%,rgba(255,90,31,.12),transparent 27%),radial-gradient(circle at 50% 60%,rgba(255,138,74,.10),transparent 30%);animation:wash 3.8s infinite ease-in-out}.loading-inner{position:relative;z-index:1;max-width:620px}.orb{width:78px;height:78px;border-radius:50%;margin:0 auto 24px;background:radial-gradient(circle at 30% 25%,#fff6ef,#ff8a4a 38%,#ff5a1f 62%,#17130f);box-shadow:0 22px 70px rgba(255,90,31,.28);animation:float 1.7s infinite ease-in-out}.step-kicker{display:block;text-transform:uppercase;letter-spacing:.18em;color:var(--orange);font-size:12px;font-weight:900;margin-bottom:10px}.loading-panel h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.06em;line-height:1;margin-bottom:12px}.loading-panel p{color:var(--muted);line-height:1.6;font-size:16px}.load-lanes{display:grid;gap:10px;margin:26px auto 0;max-width:420px}.load-lanes span{height:10px;border-radius:999px;background:linear-gradient(90deg,#f1e6dc,#ffdcc9,#f1e6dc);background-size:220% 100%;animation:lane 1.3s infinite linear}.load-lanes span:nth-child(2){width:84%;animation-delay:.12s}.load-lanes span:nth-child(3){width:62%;animation-delay:.24s}.stage{display:none}.ready .stage{display:block}.screen{background:#fff;border:1px solid var(--line);border-radius:34px;box-shadow:var(--shadow);padding:14px;min-height:680px;position:relative;overflow:hidden}.browser{height:100%;min-height:650px;border:1px solid #eee1d4;border-radius:24px;overflow:hidden;background:#fff;position:relative}.chrome{height:44px;background:#f4eee7;border-bottom:1px solid #eadfd2;display:flex;align-items:center;gap:8px;padding:0 13px}.light{width:11px;height:11px;border-radius:50%;background:#d7cec5}.addr{height:24px;border-radius:999px;background:#fff;color:#756e67;font-size:12px;display:flex;align-items:center;padding:0 12px;margin-left:8px;flex:1;overflow:hidden}.pill{font-size:11px;border-radius:999px;background:#17130f;color:#ffb58f;padding:5px 9px;font-weight:900}.site-frame{position:absolute;left:0;right:0;top:44px;bottom:0;background:#fff;overflow:hidden}.site-frame iframe{width:100%;height:100%;border:0;background:#fff;position:relative;z-index:1}.site-screenshot{position:absolute;inset:0;overflow:auto;background:#fff;z-index:1}.site-screenshot img{display:block;width:100%;height:auto}.site-screenshot-status{padding:28px;color:#60564e;font-weight:700}.site-screenshot-status a{color:#254fa8;text-decoration:underline}.fallback{display:none;height:100%;background:#fff}.fallback.on{display:block}.fake-hero{min-height:365px;background:linear-gradient(135deg,var(--brand,#ff5a1f),#17130f);color:white;padding:44px 42px}.fake-nav{display:flex;justify-content:space-between;margin-bottom:54px;font-weight:950}.fake-links{display:flex;gap:18px;color:rgba(255,255,255,.72);font-size:13px}.fake-hero h2{font-size:52px;letter-spacing:-.065em;line-height:.95;margin:0;max-width:720px}.fake-hero p{max-width:620px;color:rgba(255,255,255,.78);font-size:17px;line-height:1.55;margin-top:14px}.fake-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:18px;background:#fff}.fake-card{border:1px solid #eee8e0;border-radius:20px;padding:18px;min-height:130px}.fake-card b{display:block;margin-bottom:8px}.fake-card span{font-size:13px;color:#68615b;line-height:1.45}.compact-logo{display:none}.overlay{position:absolute;right:28px;bottom:28px;width:334px;border-radius:32px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.75);box-shadow:0 34px 95px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(28px) saturate(1.28);overflow:hidden;color:#151515;transition:.25s ease}.tool-head{display:flex;gap:14px;align-items:center;padding:13px 15px;background:linear-gradient(135deg,rgba(255,255,255,.84),rgba(255,245,238,.36));border-bottom:1px solid rgba(20,20,20,.08)}.tool-logo{width:76px;height:76px;border:0;padding:0;border-radius:28px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(255,255,255,.22));box-shadow:0 26px 70px rgba(34,20,14,.24),0 0 0 1px rgba(255,255,255,.55),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.24);backdrop-filter:blur(34px) saturate(1.55);-webkit-backdrop-filter:blur(34px) saturate(1.55);position:relative;overflow:hidden;flex:0 0 auto}.tool-logo:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,0) 38%,rgba(255,90,31,.18) 100%);mix-blend-mode:screen;pointer-events:none}.tool-logo:after{content:"";position:absolute;inset:9px;border-radius:22px;border:1px solid rgba(255,255,255,.42);pointer-events:none}.tool-dot{width:56px;height:56px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.26));box-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 12px 30px rgba(36,20,12,.15);overflow:hidden;position:relative;z-index:1}.tool-dot img{width:92%;height:92%;object-fit:contain;filter:drop-shadow(0 5px 12px rgba(0,0,0,.14))}.tool-head strong{display:block;font-size:16px}.tool-head small{display:block;color:#6e6761;font-size:12px;margin-top:2px}.tool-body{padding:16px}.bot{border-radius:20px;background:white;border:1px solid #eee8e0;padding:13px 14px;font-size:14px;line-height:1.42;box-shadow:0 8px 24px rgba(20,20,20,.06);margin-bottom:12px}.fields{display:grid;gap:8px;margin-bottom:12px}.field{height:38px;border-radius:999px;background:#f4f0ea;color:#847b73;padding:0 13px;font-size:13px;display:flex;align-items:center}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini{height:40px;border:0;border-radius:999px;background:#17130f;color:#fff;font-weight:900;font-size:12px}.mini.hot{background:var(--brand,#ff5a1f);color:#17130f}.pulse{position:absolute;right:41px;bottom:41px;width:48px;height:48px;border-radius:999px;border:2px solid rgba(255,90,31,.4);animation:ring 1.2s infinite ease-out;pointer-events:none;display:none}.speaking .pulse{display:block}.error{color:#c62828}.toast{position:fixed;right:24px;bottom:24px;background:#17130f;color:white;border:1px solid rgba(255,255,255,.13);padding:12px 14px;border-radius:16px;box-shadow:0 20px 70px rgba(0,0,0,.25);display:none;max-width:min(520px,calc(100vw - 42px));line-height:1.4}.toast.show{display:block}@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.03)}}@keyframes lane{from{background-position:0 0}to{background-position:220% 0}}@keyframes wash{0%,100%{transform:translateX(-2%)}50%{transform:translateX(2%)}}@keyframes ring{from{transform:scale(.6);opacity:.8}to{transform:scale(2.1);opacity:0}}@media(max-width:980px){.screen{min-height:610px}.browser{min-height:580px}.search-shell{grid-template-columns:1fr}.btn.primary{width:100%}.overlay{width:310px;right:18px;bottom:18px}.fake-grid{grid-template-columns:1fr}.fake-links{display:none}}
+:root{--bg:#fbf7f1;--paper:#fff;--ink:#171411;--muted:#7c7168;--line:#eadfd2;--soft:#f4ece3;--orange:#ff5a1f;--orange2:#ff8a4a;--dark:#17130f;--shadow:0 24px 70px rgba(65,38,18,.12)}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at 50% -18%,#ffe0d0 0,transparent 35%),linear-gradient(180deg,#fffaf5,#f7efe6 66%,#fbf7f1);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}.wrap{max-width:1040px;margin:0 auto;padding:0 22px}.top{height:64px}.top .wrap{height:64px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.035em}.brand img{width:32px;height:32px;border-radius:9px}.draft{font-size:13px;color:var(--muted);font-weight:700}.hero{padding:70px 0 24px;text-align:center;transition:.35s ease}.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.76);border-radius:999px;padding:8px 12px;color:#685d54;font-size:13px;font-weight:800}.dot{width:8px;height:8px;border-radius:50%;background:#24b46b}h1{font-size:clamp(43px,7vw,80px);letter-spacing:-.075em;line-height:.94;margin:18px auto 14px;max-width:900px}h1 span{color:var(--orange)}.sub{font-size:18px;line-height:1.55;color:var(--muted);max-width:680px;margin:0 auto 28px}.search-shell{max-width:860px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:9px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto;gap:8px}.search-shell input{border:0;outline:0;background:transparent;padding:18px 20px;font-size:23px;font-weight:800;color:var(--ink)}.search-shell input::placeholder{color:#b5aaa0}.btn{border:0;border-radius:20px;padding:16px 22px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s ease}.btn.primary{background:var(--orange);color:white;box-shadow:0 18px 44px rgba(255,90,31,.22)}.btn.primary:hover{transform:translateY(-1px);background:#f04e18}.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.micro{margin-top:14px;color:#8b8178;font-size:13px;font-weight:700}.mock-section{display:none;padding:28px 0 70px}.mock-section.show{display:block}.setup-mode .hero{padding-top:28px}.setup-mode .hero h1,.setup-mode .hero .sub,.setup-mode .hero .tag,.setup-mode .micro{display:none}.setup-mode .search-shell{max-width:900px;transform:translateY(-4px)}.loading-panel{display:none;background:#fff;border:1px solid var(--line);border-radius:34px;box-shadow:var(--shadow);padding:34px;min-height:520px;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}.scanning .loading-panel{display:flex}.loading-panel:before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at 50% 38%,rgba(255,90,31,.12),transparent 27%),radial-gradient(circle at 50% 60%,rgba(255,138,74,.10),transparent 30%);animation:wash 3.8s infinite ease-in-out}.loading-inner{position:relative;z-index:1;max-width:620px}.orb{width:78px;height:78px;border-radius:50%;margin:0 auto 24px;background:radial-gradient(circle at 30% 25%,#fff6ef,#ff8a4a 38%,#ff5a1f 62%,#17130f);box-shadow:0 22px 70px rgba(255,90,31,.28);animation:float 1.7s infinite ease-in-out}.step-kicker{display:block;text-transform:uppercase;letter-spacing:.18em;color:var(--orange);font-size:12px;font-weight:900;margin-bottom:10px}.loading-panel h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.06em;line-height:1;margin-bottom:12px}.loading-panel p{color:var(--muted);line-height:1.6;font-size:16px}.load-lanes{display:grid;gap:10px;margin:26px auto 0;max-width:420px}.load-lanes span{height:10px;border-radius:999px;background:linear-gradient(90deg,#f1e6dc,#ffdcc9,#f1e6dc);background-size:220% 100%;animation:lane 1.3s infinite linear}.load-lanes span:nth-child(2){width:84%;animation-delay:.12s}.load-lanes span:nth-child(3){width:62%;animation-delay:.24s}.stage{display:none}.ready .stage{display:block}.screen{background:#fff;border:1px solid var(--line);border-radius:34px;box-shadow:var(--shadow);padding:14px;min-height:680px;position:relative;overflow:hidden}.browser{height:100%;min-height:650px;border:1px solid #eee1d4;border-radius:24px;overflow:hidden;background:#fff;position:relative}.chrome{height:44px;background:#f4eee7;border-bottom:1px solid #eadfd2;display:flex;align-items:center;gap:8px;padding:0 13px}.light{width:11px;height:11px;border-radius:50%;background:#d7cec5}.addr{height:24px;border-radius:999px;background:#fff;color:#756e67;font-size:12px;display:flex;align-items:center;padding:0 12px;margin-left:8px;flex:1;overflow:hidden}.pill{font-size:11px;border-radius:999px;background:#17130f;color:#ffb58f;padding:5px 9px;font-weight:900}.site-frame{position:absolute;left:0;right:0;top:44px;bottom:0;background:#fff;overflow:hidden}.site-frame iframe{width:100%;height:100%;border:0;background:#fff;position:relative;z-index:1}.fallback{display:none;height:100%;background:#fff}.fallback.on{display:block}.fake-hero{min-height:365px;background:linear-gradient(135deg,var(--brand,#ff5a1f),#17130f);color:white;padding:44px 42px}.fake-nav{display:flex;justify-content:space-between;margin-bottom:54px;font-weight:950}.fake-links{display:flex;gap:18px;color:rgba(255,255,255,.72);font-size:13px}.fake-hero h2{font-size:52px;letter-spacing:-.065em;line-height:.95;margin:0;max-width:720px}.fake-hero p{max-width:620px;color:rgba(255,255,255,.78);font-size:17px;line-height:1.55;margin-top:14px}.fake-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:18px;background:#fff}.fake-card{border:1px solid #eee8e0;border-radius:20px;padding:18px;min-height:130px}.fake-card b{display:block;margin-bottom:8px}.fake-card span{font-size:13px;color:#68615b;line-height:1.45}.compact-logo{display:none}.overlay{position:absolute;right:28px;bottom:28px;width:334px;border-radius:32px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.75);box-shadow:0 34px 95px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(28px) saturate(1.28);overflow:hidden;color:#151515;transition:.25s ease}.tool-head{display:flex;gap:14px;align-items:center;padding:13px 15px;background:linear-gradient(135deg,rgba(255,255,255,.84),rgba(255,245,238,.36));border-bottom:1px solid rgba(20,20,20,.08)}.tool-logo{width:76px;height:76px;border:0;padding:0;border-radius:28px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(255,255,255,.22));box-shadow:0 26px 70px rgba(34,20,14,.24),0 0 0 1px rgba(255,255,255,.55),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.24);backdrop-filter:blur(34px) saturate(1.55);-webkit-backdrop-filter:blur(34px) saturate(1.55);position:relative;overflow:hidden;flex:0 0 auto}.tool-logo:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,0) 38%,rgba(255,90,31,.18) 100%);mix-blend-mode:screen;pointer-events:none}.tool-logo:after{content:"";position:absolute;inset:9px;border-radius:22px;border:1px solid rgba(255,255,255,.42);pointer-events:none}.tool-dot{width:56px;height:56px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.26));box-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 12px 30px rgba(36,20,12,.15);overflow:hidden;position:relative;z-index:1}.tool-dot img{width:92%;height:92%;object-fit:contain;filter:drop-shadow(0 5px 12px rgba(0,0,0,.14))}.tool-head strong{display:block;font-size:16px}.tool-head small{display:block;color:#6e6761;font-size:12px;margin-top:2px}.tool-body{padding:16px}.bot{border-radius:20px;background:white;border:1px solid #eee8e0;padding:13px 14px;font-size:14px;line-height:1.42;box-shadow:0 8px 24px rgba(20,20,20,.06);margin-bottom:12px}.fields{display:grid;gap:8px;margin-bottom:12px}.field{height:38px;border-radius:999px;background:#f4f0ea;color:#847b73;padding:0 13px;font-size:13px;display:flex;align-items:center}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini{height:40px;border:0;border-radius:999px;background:#17130f;color:#fff;font-weight:900;font-size:12px}.mini.hot{background:var(--brand,#ff5a1f);color:#17130f}.pulse{position:absolute;right:41px;bottom:41px;width:48px;height:48px;border-radius:999px;border:2px solid rgba(255,90,31,.4);animation:ring 1.2s infinite ease-out;pointer-events:none;display:none}.speaking .pulse{display:block}.error{color:#c62828}.toast{position:fixed;right:24px;bottom:24px;background:#17130f;color:white;border:1px solid rgba(255,255,255,.13);padding:12px 14px;border-radius:16px;box-shadow:0 20px 70px rgba(0,0,0,.25);display:none;max-width:min(520px,calc(100vw - 42px));line-height:1.4}.toast.show{display:block}@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.03)}}@keyframes lane{from{background-position:0 0}to{background-position:220% 0}}@keyframes wash{0%,100%{transform:translateX(-2%)}50%{transform:translateX(2%)}}@keyframes ring{from{transform:scale(.6);opacity:.8}to{transform:scale(2.1);opacity:0}}@media(max-width:980px){.screen{min-height:610px}.browser{min-height:580px}.search-shell{grid-template-columns:1fr}.btn.primary{width:100%}.overlay{width:310px;right:18px;bottom:18px}.fake-grid{grid-template-columns:1fr}.fake-links{display:none}}
 
 /* EXACT ROSE WIDGET FROM https://wildroseautomations.ca/rose-sandbox.html?v=bc3a350 */
 
@@ -55,6 +55,7 @@
 .wr-mock-rose .wr-orb{background:radial-gradient(circle at 35% 27%,rgba(255,255,255,.96),rgba(245,250,255,.66) 24%,color-mix(in srgb,var(--accent) 20%,white) 52%,color-mix(in srgb,var(--accent) 36%,transparent) 82%);box-shadow:inset 0 2px 8px rgba(255,255,255,.9),inset 0 -18px 32px rgba(15,54,92,.10),0 24px 74px color-mix(in srgb,var(--accent) 18%,transparent),0 0 0 1px rgba(255,255,255,.72)}
 .wr-mock-rose .wr-orb:after{background:conic-gradient(from 20deg,transparent,rgba(255,255,255,.45),transparent,color-mix(in srgb,var(--accent) 22%,transparent),transparent)}
 .wr-mock-rose .wr-orb.speaking,.wr-mock-rose .wr-orb.live{box-shadow:inset 0 2px 8px rgba(255,255,255,.9),0 28px 94px color-mix(in srgb,var(--accent) 30%,transparent),0 0 0 12px color-mix(in srgb,var(--accent) 8%,transparent)}
+/* pill FAB injected dynamically by pillify() below — static overrides can't beat widget's #id!important rules */
 /* END CUSTOMER BRANDING OVERRIDES */
 
 
@@ -65,10 +66,6 @@ body.setup-mode.ready .brand{color:#111827}
 body.setup-mode.ready .btn.primary{background:var(--orange);box-shadow:0 18px 44px color-mix(in srgb,var(--orange) 18%,transparent)}
 body.setup-mode.ready .pill{background:#101828;color:#fff;border:1px solid color-mix(in srgb,var(--orange) 32%,white)}
 body.setup-mode.ready .screen{border-color:color-mix(in srgb,var(--orange) 16%,#eadfd2);box-shadow:0 24px 70px rgba(15,23,42,.10)}
-/* Keep the decoded screenshot paintable beneath the existing scan screen. */
-.scanning #mockSection>.wrap{position:relative;overflow:hidden}
-.scanning .stage{display:block;position:absolute;inset:0 0 auto;pointer-events:none}
-.scanning .loading-panel{z-index:1}
 /* END GENERATED VIEW CUSTOMER COLOR OVERRIDES */
 
 /* ROSE FUNNEL PREVIEW */
@@ -89,101 +86,16 @@ body.setup-mode.ready .screen{border-color:color-mix(in srgb,var(--orange) 16%,#
 /* PREMIUM SAAS POLISH */
 .buy-screen{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,250,246,.94))!important;border-color:rgba(255,255,255,.78)!important;box-shadow:0 34px 120px rgba(34,20,14,.14),inset 0 1px 0 rgba(255,255,255,.92)!important;backdrop-filter:blur(24px) saturate(1.25)!important}.buy-body{padding:34px!important}.buy-body h2{max-width:620px}.buy-sub{font-size:16px}.buy-choice{gap:14px!important}.buy-choice button{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff,#fffaf6)!important;border-color:#eee1d5!important;box-shadow:0 12px 34px rgba(65,38,18,.06)!important}.buy-choice button:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 86% 0,color-mix(in srgb,var(--orange) 10%,transparent),transparent 38%);pointer-events:none}.buy-choice button.active{background:linear-gradient(180deg,#fff,#fff4ed)!important;border-color:color-mix(in srgb,var(--orange) 42%,#eadfd2)!important;box-shadow:0 22px 60px color-mix(in srgb,var(--orange) 16%,transparent)!important}.buy-choice button.active:after{content:'Selected';position:absolute;top:14px;right:14px;border-radius:999px;background:#111827;color:#fff;padding:6px 9px;font-size:11px;font-weight:950;letter-spacing:.02em}.buy-choice .money{display:block;margin:8px 0 5px}.selected-plan{background:linear-gradient(145deg,#111827,#272f3f)!important;color:rgba(255,255,255,.72)!important;border-color:rgba(255,255,255,.12)!important;box-shadow:0 16px 44px rgba(17,24,39,.18)!important}.selected-plan b{color:#fff!important}.checkout-form input{background:rgba(255,255,255,.82)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)!important}.checkout-main{height:60px!important;font-size:17px!important}.screen-note{max-width:560px;margin:0 auto!important}.easy-actions .buy-agent{height:62px!important;font-size:18px!important}
 /* END PREMIUM SAAS POLISH */
+/* REAL WEBSITE SCREENSHOT PREVIEW */
+.browser{height:720px;display:flex;flex-direction:column}.chrome{flex:0 0 44px}.preview-tools{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;background:#fff8f1;border-top:1px solid #eadfd2;font-size:12px}.preview-label{flex:1 1 240px;font-weight:750}.preview-tools button,.preview-tools a{border:1px solid #eadfd2;border-radius:12px;background:white;color:#171411;padding:8px 10px;font-weight:700}.site-frame{position:relative;top:auto;bottom:auto;flex:1 1 auto;min-height:0;container-type:size;overflow:hidden!important}.site-preview-surface{position:absolute;inset:0;z-index:0}.site-preview-surface iframe{width:100%;height:100%;border:0}.site-screenshot-scroll{height:100%;overflow:auto;overscroll-behavior:contain;background:#eee}.site-screenshot-image{display:block;width:100%;height:auto}.preview-error{padding:28px;background:#fff8f1;height:100%;font-size:15px;line-height:1.6}.preview-error a{text-decoration:underline;display:block;margin-top:12px}.site-frame .wr-ai{z-index:20!important}.site-frame .wr-ai .wr-panel{max-width:calc(100cqw - 24px)!important;max-height:calc(100cqh - 36px)!important}
+/* TWO-PATH ROSE ONBOARDING */
+.self-serve-screen{display:grid;gap:16px}.self-serve-screen.hidden{display:none}.purchase-paths{display:grid;grid-template-columns:1fr 1fr;gap:12px}.purchase-path{border:1px solid #eadfd2;border-radius:22px;background:#fff;padding:18px;text-align:left;display:grid;gap:7px;min-height:148px;box-shadow:0 10px 30px rgba(65,38,18,.05)}.purchase-path.primary{border-color:color-mix(in srgb,var(--orange) 38%,#eadfd2);background:linear-gradient(145deg,#fff,#fff5ef)}.purchase-path b{font-size:18px;letter-spacing:-.04em}.purchase-path span{font-size:13px;line-height:1.42;color:#756b62;font-weight:700}.purchase-path .path-price{color:var(--orange);font-size:13px;font-weight:950}.assisted-screen{display:none;border-top:1px solid #eadfd2;padding-top:18px;gap:12px}.assisted-screen.active{display:grid}.assisted-screen h3{margin:0;font-size:22px;letter-spacing:-.055em}.assisted-screen p{margin:0;color:#756b62;font-weight:650;line-height:1.5}.meeting-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.meeting-form input,.meeting-form textarea{width:100%;border:1px solid #eadfd2;border-radius:16px;padding:14px 15px;background:#fff;font:inherit;font-weight:700}.meeting-form textarea{grid-column:1/-1;min-height:88px;resize:vertical}.meeting-form .meeting-submit{grid-column:1/-1;height:56px;border:0;border-radius:999px;background:#171411;color:#fff;font-weight:950;font-size:16px}.meeting-status{display:none;border-radius:16px;padding:13px 14px;background:#f4faf6;color:#24553c;border:1px solid #bce0c8;font-size:13px;font-weight:750;line-height:1.42}.meeting-status.show{display:block}@media(max-width:620px){.purchase-paths,.meeting-form{grid-template-columns:1fr}.meeting-form textarea,.meeting-form .meeting-submit{grid-column:auto}.buy-choice,.checkout-form{grid-template-columns:1fr!important}}
+/* END TWO-PATH ROSE ONBOARDING */
 /* END CLEAN BUY SCREEN */
 /* END CENTERED POST-MOCKUP BUY BUTTON */
 
 /* END ROSE FUNNEL PREVIEW */
-/* Keep Rose compact over the client site; do not resize the mockup window. */
-body .site-frame .wr-ai.contained .wr-panel{width:min(310px,calc(100vw - 52px))!important;height:min(430px,calc(100vh - 110px))!important;border-radius:26px!important}
-body .site-frame .wr-ai.contained .wr-panel:after{border-radius:25px}
-body .site-frame .wr-ai.contained .wr-fab{width:54px!important;height:54px!important;border-radius:19px!important}
-body .site-frame .wr-ai.contained .wr-dot{width:40px;height:40px;border-radius:14px}
-body .site-frame .wr-ai.contained .wr-head{padding:12px 13px 9px}
-body .site-frame .wr-ai.contained .wr-tabs{margin:0 13px 9px}
-body .site-frame .wr-ai.contained .wr-voice{min-height:200px;padding:10px}
-body .site-frame .wr-ai.contained .wr-orb{width:100px;height:100px;margin-bottom:12px}
-@media(max-width:620px){body .site-frame .wr-ai.contained .wr-panel{width:min(280px,calc(100vw - 52px))!important;height:min(400px,calc(100vh - 110px))!important}}
 body.embed-mode .top,body.embed-mode .hero{display:none!important}body.embed-mode{background:#fbf7f1!important}body.embed-mode .mock-section{margin-top:0!important;padding-top:22px!important}body.embed-mode .mock-section.show{display:block!important}
-body.buy-mode .top,body.buy-mode .hero,body.buy-mode .browser,body.buy-mode .easy-buy{display:none!important}body.buy-mode .mock-section{padding-top:16px!important;margin-top:0!important}body.buy-mode .screen{min-height:0!important;border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}body.buy-mode .buy-screen.active{margin-top:10px!important;margin-bottom:42px!important}
-.checkout-fallback-link{display:none}.checkout-fallback-link.show{display:inline-flex}
-.buy-choice{grid-template-columns:repeat(3,minmax(0,1fr))!important}.buy-choice button{min-width:0!important}.buy-choice .money.custom-price{font-size:27px;letter-spacing:-.04em}.enterprise-contact{display:none;min-width:0;background:#fff7f2;border:1px solid #eadfd2;border-radius:20px;padding:18px;color:#5f5148}.enterprise-contact.active{display:grid;gap:12px}.enterprise-contact p{margin:0;line-height:1.5}.enterprise-contact a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 18px;border-radius:16px;background:#111827;color:white;font-weight:900;text-decoration:none}.buy-body.enterprise-selected .checkout-form,.buy-body.enterprise-selected .checkout-note{display:none!important}
-/* Keep long site names and prefilled values inside the mobile checkout card. */
-.buy-body,.buy-body>*{min-width:0}.buy-body h2{overflow-wrap:anywhere}.buy-choice button,.selected-plan{overflow-wrap:anywhere}.checkout-form{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))!important}.checkout-field{display:grid;gap:6px;min-width:0;color:#5f5148;font-size:13px;font-weight:800}.checkout-field.full{grid-column:1/-1}.checkout-field input{width:100%;min-width:0;box-sizing:border-box}.checkout-fallback-link{grid-column:1/-1}
-@media(max-width:620px){
-  html,body{max-width:100%;overflow-x:hidden!important}
-  .wrap{width:100%;padding-left:18px!important;padding-right:18px!important}
-  .top{height:58px}.draft{display:none}.brand{font-size:15px}
-  .hero{padding:44px 0 18px!important}.hero h1{font-size:40px!important;line-height:.98!important;letter-spacing:-.055em!important}.sub{font-size:16px!important;line-height:1.45!important}
-  .search-shell{grid-template-columns:1fr!important;border-radius:24px!important}.search-shell input{font-size:18px!important;padding:15px 14px!important;min-width:0}.search-shell .btn{justify-content:center;width:100%}
-  .mock-section{padding:18px 0 56px!important}.screen{border-radius:22px!important}.site-frame{min-height:520px!important}.wr-ai.contained{right:10px!important;bottom:10px!important}.wr-ai.contained .wr-panel{width:calc(100vw - 32px)!important;height:min(560px,calc(100vh - 80px))!important}
-  .easy-actions .buy-agent{min-width:min(326px,88vw)!important;height:56px!important}.buy-reassure{width:min(326px,88vw)!important}
-  .buy-screen{width:min(344px,calc(100vw - 24px))!important;border-radius:24px!important;margin-left:auto!important;margin-right:auto!important}.buy-body{padding:18px!important;gap:12px!important}.back-link{font-size:13px!important;padding:8px 11px!important}.buy-body .conversion-eyebrow{font-size:11px!important;padding:7px 10px!important}.buy-body h2{font-size:30px!important;line-height:1!important;letter-spacing:-.045em!important}.buy-sub{font-size:13px!important;line-height:1.42!important}.buy-choice{grid-template-columns:1fr!important;gap:8px!important}.buy-choice button{min-height:88px!important;padding:13px!important;border-radius:18px!important}.buy-choice b{font-size:16px!important}.buy-choice .money{font-size:26px!important;margin:4px 0 2px!important}.buy-choice small{font-size:12px!important}.buy-choice button.active:after{top:10px!important;right:10px!important;font-size:10px!important}.selected-plan{display:none!important}.checkout-form{grid-template-columns:1fr!important;gap:9px!important}.checkout-form input{grid-column:1/-1;height:48px!important;border-radius:14px!important;font-size:14px!important}.checkout-main{height:54px!important;font-size:15px!important;border-radius:16px!important}.screen-note{font-size:12px!important;line-height:1.38!important;text-align:left!important}
-  .buy-choice .money.custom-price{font-size:24px!important}
-  body.buy-mode .mock-section{padding-top:6px!important}.buy-mode .buy-screen.active{margin-top:6px!important}
-}
-/* Focused checkout: two paid plans, one quiet custom-quote option. */
-#buyScreen{width:min(620px,calc(100% - 24px))!important;max-width:620px!important;border:1px solid #e8e1d9!important;border-radius:24px!important;background:#fff!important;box-shadow:0 16px 48px rgba(35,27,20,.07)!important;backdrop-filter:none!important}
-#buyScreen .buy-body{padding:30px!important;gap:18px!important}
-#buyScreen .back-link{background:none;border-radius:0;padding:0;font-size:13px;font-weight:650;color:#776b61;min-height:24px;cursor:pointer}
-#buyScreen .buy-heading{display:grid;gap:8px}
-#buyScreen h2{font-size:36px!important;letter-spacing:-.045em!important;line-height:1.12!important;margin:0}
-#buyScreen .buy-sub{font-size:14px!important;line-height:1.45!important;font-weight:500}
-#buyScreen .buy-site{margin:2px 0 0;font-size:12px;color:#776b61;overflow-wrap:anywhere;line-height:1.4}
-#buyScreen .buy-choice{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
-#buyScreen .buy-choice button{min-height:132px!important;padding:16px!important;border-radius:16px!important;background:#fff!important;box-shadow:none!important;border:1px solid #e5ddd5!important;cursor:pointer}
-#buyScreen .buy-choice button:before{display:none}
-#buyScreen .buy-choice button.active{border:2px solid var(--orange)!important;padding:15px!important;background:color-mix(in srgb,var(--orange) 5%,white)!important;box-shadow:none!important}
-#buyScreen .buy-choice button.active:after{content:'✓';top:12px!important;right:12px!important;width:20px;height:20px;display:grid;place-items:center;padding:0!important;background:var(--orange);color:white;font-size:12px!important;border-radius:50%;font-weight:800}
-#buyScreen .buy-choice b{font-size:16px!important}
-#buyScreen .buy-choice .money{font-size:30px!important;margin:12px 0 6px!important;letter-spacing:-.045em}
-#buyScreen .buy-choice small{font-size:12px!important;font-weight:500;line-height:1.4;display:block}
-#buyScreen .enterprise-option{border:0;background:none;text-align:center;padding:0;min-height:28px;color:#776b61;font-size:13px;cursor:pointer}
-#buyScreen .enterprise-option b{color:#30261f;font-weight:650}
-#buyScreen .enterprise-option.active b{text-decoration:underline;text-underline-offset:4px;color:var(--orange)}
-#buyScreen .selected-plan{position:absolute!important;width:1px;height:1px;padding:0!important;margin:-1px!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0!important;display:block!important}
-#buyScreen .checkout-form{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;border-top:1px solid #eee8e2;padding-top:20px}
-#buyScreen .checkout-field{font-size:12px;font-weight:650;color:#51443a;gap:7px}
-#buyScreen .checkout-field input{height:46px!important;border-radius:10px!important;background:#fff!important;font-size:14px!important;font-weight:500;padding:0 12px;box-shadow:none!important}
-#buyScreen input:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
-#buyScreen button:focus-visible,#buyScreen summary:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
-#buyScreen .checkout-optional{grid-column:1/-1;color:#776b61;font-size:12px}
-#buyScreen summary{cursor:pointer;font-weight:600;line-height:1.5}
-#buyScreen summary span{font-weight:400}
-#buyScreen .optional-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-top:12px}
-#buyScreen .checkout-main{height:50px!important;border-radius:12px!important;font-size:15px!important;box-shadow:none!important;grid-column:1/-1}
-#buyScreen .screen-note{font-size:12px!important;text-align:center!important;line-height:1.5!important;font-weight:400;color:#776b61}
-#buyScreen .checkout-terms{font-size:12px;color:#776b61;text-align:center}
-.rose-currency-picker{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 0 7px;color:#65584c;font-size:13px;font-weight:700}
-.rose-currency-picker button{border:1px solid #d7c7b8;background:#fff;color:#392f28;border-radius:10px;padding:7px 12px;font-weight:800}
-.rose-currency-picker button[aria-pressed="true"]{background:#271c16;color:#fff;border-color:#271c16}
-.rose-currency-note{font-size:12px;color:#675b50;line-height:1.45;margin:5px 0 10px}
-#buyScreen .checkout-terms p{line-height:1.5;margin:8px 0 0}
-#buyScreen .enterprise-contact{background:#faf8f5;border:1px solid #eee8e2;border-radius:14px;padding:18px;font-size:14px}
-@media(max-width:620px){#buyScreen .buy-body{padding:20px!important;gap:16px!important}#buyScreen h2{font-size:29px!important}#buyScreen .buy-choice{gap:8px!important}#buyScreen .buy-choice button{padding:13px!important;min-height:130px!important}#buyScreen .buy-choice button.active{padding:12px!important}#buyScreen .buy-choice .money{font-size:27px!important}#buyScreen .buy-choice small{font-size:11px!important}#buyScreen .checkout-form{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}#buyScreen .optional-fields{grid-template-columns:minmax(0,1fr)}}
-/* A quieter, clearer CTA below the interactive preview. */
-.easy-buy{margin:24px auto 10px!important}
-.easy-actions{gap:0!important}
-.easy-actions .buy-agent{
-  width:min(280px,calc(100vw - 40px))!important;
-  min-width:0!important;
-  height:52px!important;
-  border-radius:14px!important;
-  background:var(--orange)!important;
-  box-shadow:0 8px 20px color-mix(in srgb,var(--orange) 18%,transparent)!important;
-  font-size:15px!important;
-  font-weight:800!important;
-  letter-spacing:0!important;
-  cursor:pointer;
-  transition:background .18s ease,box-shadow .18s ease,transform .18s ease;
-}
-.easy-actions .buy-agent:hover{
-  transform:translateY(-1px);
-  background:color-mix(in srgb,var(--orange) 88%,#111)!important;
-  box-shadow:0 12px 24px color-mix(in srgb,var(--orange) 22%,transparent)!important;
-}
-.easy-actions .buy-agent:focus-visible{outline:3px solid #111827;outline-offset:3px}
-.buy-reassure{max-width:320px;margin:9px auto 0;font-size:12px;line-height:1.45}
-@media(prefers-reduced-motion:reduce){.easy-actions .buy-agent{transition:none}.easy-actions .buy-agent:hover{transform:none}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -214,13 +126,13 @@ window.wrTrack=function(name,params){
   try{
     if(window.fbq&&name){
       var map={
-
+        rose_checkout_lead_saved:"Lead",
+        rose_buy_clicked:"InitiateCheckout",
+        rose_onboarding_submit:"CompleteRegistration",
+        rose_setup_submit_clicked:"CompleteRegistration",
         rose_setup_call_clicked:"Contact"
       };
-      if(map[name]) {
-        var events=Array.isArray(map[name])?map[name]:[map[name]];
-        events.forEach(function(eventName){window.fbq("track",eventName,params||{});});
-      }
+      if(map[name]) window.fbq("track",map[name],params||{});
       window.fbq("trackCustom",name,params||{});
     }
   }catch(e){}
@@ -229,7 +141,7 @@ document.addEventListener("click",function(e){
   var el=e.target.closest&&e.target.closest("button,a"); if(!el) return;
   var txt=(el.dataset.analytics||el.dataset.plan||el.textContent||"").trim().toLowerCase();
   var eventName="";
-  if(txt.includes("buy your agent")||txt.includes("continue to payment")) eventName="rose_buy_clicked";
+  if(txt.includes("buy your agent")||txt.includes("continue to checkout")) eventName="rose_buy_clicked";
   else if(txt.includes("build")&&txt.includes("preview")) eventName="rose_mockup_started";
   else if(txt.includes("send setup")||txt.includes("save setup")) eventName="rose_setup_submit_clicked";
   else if(txt.includes("book")||txt.includes("call")) eventName="rose_setup_call_clicked";
@@ -247,22 +159,11 @@ document.addEventListener("submit",function(e){
 <header class="hero"><div class="wrap"><div class="tag"><span class="dot"></span> AI front desk mockup</div><h1>See Rose answer, capture, <span>and follow up.</span></h1><p class="sub">Paste your website. See an AI front desk branded on your site — voice/chat that answers, captures, and follows up by starting approved actions behind the scenes.</p><form class="search-shell" id="form"><input id="website" placeholder="wildroseautomations.ca" autocomplete="url"><button class="btn primary" id="build" type="submit">Build mockup →</button></form><div class="micro">AI front desk · voice/chat lead capture · approved behind-the-scenes actions</div></div></header>
 <main class="mock-section" id="mockSection"><div class="wrap"><section class="loading-panel" id="loadingPanel"><div class="loading-inner"><div class="orb"></div><span class="step-kicker">Building live preview</span><h2>Opening <span id="loadingDomain">the website</span> inside the mockup…</h2><p>Wildrose is reading the public site, finding brand clues, then placing an AI intake tool directly on top so the prospect can picture it on their own website.</p><div class="load-lanes"><span></span><span></span><span></span></div></div></section><section class="stage" id="stage"></section></div></main>
 <div class="toast" id="toast"></div>
-<script src="rose-currency.js?v=20261007-1"></script>
-<script src="rose-funnel-client.js?v=4" data-api-base="https://rose-publisher.wildeautomations.com"></script>
+<script src="reachr-funnel.js"></script>
 <script>
 const API=location.hostname==='localhost'||location.hostname==='127.0.0.1'?'http://localhost:8788':'https://wildrose-widget.wildeautomations.com';
-function carryReachrParams(url){
-  const inbound=new URLSearchParams(location.search);
-  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','reachr_campaign','reachr_group','reachr_group_url','reachr_actor','reachr_attempt','reachr_job'].forEach(key=>{
-    const value=inbound.get(key);
-    if(value)url.searchParams.set(key,value);
-  });
-  return url;
-}
-window.wrFunnel?.('landing');
 const $=id=>document.getElementById(id);const form=$('form'),input=$('website'),build=$('build'),mock=$('mockSection'),stage=$('stage'),toast=$('toast');
 let state={data:null,mode:'facelift',tool:'voice',compact:false};
-let previewGeneration=0;
 const tools={voice:{name:'Rose Intake',prompt:'I can ask visitors what they need, qualify the request, and send your team a clean summary.',fields:['Service needed','Location + urgency','Best callback number'],actions:['Start voice','Send lead']},quote:{name:'Instant Quote Guide',prompt:'I can collect the details needed for a quote without making visitors fill out a long form.',fields:['Project details','Photos or notes','Budget/timeline'],actions:['Build quote','Notify staff']},booking:{name:'Smart Booking Helper',prompt:'I can answer questions, route the visitor, and book or request the next available appointment.',fields:['Service category','Preferred day/time','Contact info'],actions:['Find time','Confirm']},support:{name:'Customer Answer Bot',prompt:'I can answer repeat questions and escalate serious requests with context attached.',fields:['Question category','Customer details','Escalation reason'],actions:['Ask Rose','Escalate']}};
 function esc(s=''){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}function cleanUrl(v){return String(v||'').replace(/^https?:\/\//,'').replace(/\/$/,'').slice(0,120)}function normalizeUrl(s){s=s.trim();return /^https?:\/\//i.test(s)?s:'https://'+s}function host(u){try{return new URL(u).host.replace(/^www\./,'')}catch{return cleanUrl(u)}}
 function logoFor(u){const h=host(u);return `https://icons.duckduckgo.com/ip3/${h}.ico`}
@@ -276,17 +177,16 @@ function automationList(v){return Array.isArray(v?.automations)&&v.automations.l
 function showToast(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2800)}
 function siteAssistantContext(data,brand,url){
   const services=[...(data.services||[]),...(data.detected?.services||[])].filter(Boolean).slice(0,8);
+  const tools=[...(data.currentTools||[]),...(data.detectedTools||[])].filter(Boolean).slice(0,8);
   return [
     `Business name: ${brand}`,
     `Website: ${host(url)}`,
+    data.industry?`Industry/type: ${data.industry}`:'',
     data.summary?`Site summary: ${data.summary}`:'',
     data.email?`Public contact email: ${data.email}`:'',
-    data.phones?.length?`Public phone number: ${data.phones.join(', ')}`:'',
     services.length?`Services/products found on the site: ${services.join(', ')}`:'',
-    data.areasServed?.length?`Areas served: ${data.areasServed.join(', ')}`:'',
-    data.hours?.length?`Hours: ${data.hours.join(', ')}`:'',
-    `Role: You are the helpful front desk assistant for ${brand}. Answer from this site's public facts. If the answer is not on the site, say you are not sure rather than inventing one.`,
-    data.siteContext?`Public website content: ${data.siteContext}`:''
+    tools.length?`Detected tools/platforms: ${tools.join(', ')}`:'',
+    `Role: You are the helpful front desk assistant for ${brand}. Refer to yourself as ${brand}'s assistant, not Wildrose's assistant. Answer from the website context and collect lead/contact details when needed.`
   ].filter(Boolean).join('\n').slice(0,3600);
 }
 function widgetClientId(brand,url){return ('preview-'+(brand||host(url)||'rose')).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80)||'preview-rose'}
@@ -295,7 +195,7 @@ function installRealRoseWidget(cfg){
   document.getElementById('realRoseWidgetScript')?.remove();
   const script=document.createElement('script');
   script.id='realRoseWidgetScript';
-  script.src='wildrose-widget-sandbox.js?v=preview-checkout-20261212';
+  script.src='wildrose-widget-sandbox.js?v=site-assistant-1';
   script.dataset.apiBase=API;
   script.dataset.title=cfg.title||'Rose';
   script.dataset.businessName=cfg.businessName||cfg.title||'Preview business';
@@ -307,151 +207,146 @@ function installRealRoseWidget(cfg){
   script.dataset.subtitle='AI front desk for '+(cfg.businessName||'this business');
   script.dataset.fabSubtitle='Questions, booking, next steps';
   script.dataset.placeholder='Ask '+(cfg.title||'Rose')+'…';
-  script.dataset.defaultView='voice';
   script.dataset.greeting='Hi — I’m '+(cfg.title||'Rose')+', '+(cfg.businessName||'this site')+'’s assistant. Ask me anything from the site and I’ll help route it.';
   script.dataset.website=cfg.url||'';
   script.dataset.businessContext=cfg.businessContext||'';
   script.dataset.services=cfg.services||'';
-  script.dataset.previewMode='true';
-  script.dataset.demoAgent='true';
-  script.dataset.scanId=state.data?.scanId||'';
   script.dataset.mount='.site-frame';
   script.dataset.contained='true';
   document.body.appendChild(script);
 }
 async function postJson(url,body,timeoutMs=65000){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);try{const res=await fetch(url,{method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await res.json().catch(()=>({}));if(!res.ok){const error=new Error(data.error||'Request failed');error.suggestion=data.suggestion;throw error;}return data}finally{clearTimeout(timer)}}
-async function loadPreviewScreenshot(container,website,brand,generation=previewGeneration){
-  const status=container.querySelector('.site-screenshot-status');
-  const current=()=>generation===previewGeneration&&container.isConnected;
-  let img,timer,expired=false;
+function initializeWebsitePreview(data,url){
+ const surface=document.querySelector('.site-preview-surface'),label=document.querySelector('.preview-label');
+ const controls=['screenshotSwitch','screenshotRetry','captureDesktop','captureMobile'].map(id=>document.getElementById(id));
+ let device=matchMedia('(max-width:620px)').matches?'mobile':'desktop',generation=0;
+ async function screenshot(next=device){
+  device=next;const ticket=++generation;
+  controls.forEach(b=>b.disabled=true);label.textContent='Capturing public website screenshot…';
+  surface.innerHTML='<div class="preview-error" role="status">Loading a real public-browser capture…</div>';
   try{
-    const captured=await postJson(API+'/api/site-screenshot',{website,device:'desktop'},35000);
-    if(!current())return false;
-    const asset=new URL(captured.assetUrl,API);
-    if(asset.origin!==new URL(API).origin||!/^\/api\/site-screenshot\/[a-f0-9]{48}\.png$/.test(asset.pathname))throw new Error('Invalid screenshot asset');
-    img=document.createElement('img');
-    img.alt='Screenshot of '+brand+' website (static image; Rose remains interactive)';
-    // Loading, decoding and a paint opportunity must all complete before ready.
-    const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{expired=true;reject(new Error('Website image took too long. Please retry.'))},35000)});
-    const rendered=(async()=>{
-      await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('Website image could not load. Please retry.'));img.src=asset.href});
-      if(typeof img.decode==='function')await img.decode();
-      if(expired||!current())return false;
-      container.appendChild(img);
-      if(status?.isConnected)status.remove();
-      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-      return !expired&&current();
-    })();
-    return await Promise.race([rendered,deadline]);
+   const capture=await postJson(API+'/api/site-screenshot',{website:url,device},35000);
+   if(ticket!==generation||!surface.isConnected)return;
+   const image=new Image();image.className='site-screenshot-image';image.alt='Actual '+device+' website screenshot. Website content is not interactive; Rose is interactive.';
+   await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{image.onload=null;image.onerror=null;image.removeAttribute('src');reject(new Error('Screenshot image timed out. Retry screenshot.'));},10000);image.onload=()=>{clearTimeout(timer);resolve();};image.onerror=()=>{clearTimeout(timer);reject(new Error('Screenshot asset expired or could not load. Retry screenshot.'));};image.src=new URL(capture.assetUrl,API).href;});
+   if(ticket!==generation||!surface.isConnected)return;
+   const scroll=document.createElement('div');scroll.className='site-screenshot-scroll';scroll.tabIndex=0;scroll.setAttribute('aria-label',device+' website screenshot — scroll to view');scroll.append(image);surface.replaceChildren(scroll);
+   label.textContent='Website screenshot preview — Rose is interactive.';
   }catch(err){
-    if(!current())return false;
-    showPreviewScreenshotError(container,website);
-    throw new Error('Website image unavailable. '+(err.message||'Please retry.'));
-  }finally{clearTimeout(timer);if(img){img.onload=null;img.onerror=null}}
+   if(ticket!==generation||!surface.isConnected)return;
+   label.textContent='Website screenshot unavailable — Rose is interactive.';
+   surface.innerHTML=`<div class="preview-error" role="alert"><strong>Could not capture this website.</strong><p>${esc(err.message||'Public-browser capture failed.')}</p><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open original website ↗</a><p>Use “Retry screenshot” to try again. No replacement website has been generated.</p></div>`;
+  }finally{if(ticket===generation&&surface.isConnected)controls.forEach(b=>b.disabled=false);}
+ }
+ controls[0].onclick=()=>screenshot();controls[1].onclick=()=>screenshot();controls[2].onclick=()=>screenshot('desktop');controls[3].onclick=()=>screenshot('mobile');
+ if(data.preview?.mode==='screenshot')screenshot();
+ else{
+  label.textContent='Website iframe preview — embedding not confirmed. Blank? Use screenshot preview.';
+  const iframe=document.createElement('iframe');iframe.src=url;iframe.title='Website iframe preview — embedding not confirmed';iframe.referrerPolicy='no-referrer';iframe.setAttribute('sandbox','allow-scripts allow-same-origin');surface.replaceChildren(iframe);
+  // An iframe load event is deliberately never used as evidence of successful embedding.
+ }
 }
-function initializeWebsitePreview(screenshotMode,url,brand,generation){
-  return screenshotMode?loadPreviewScreenshot(stage.querySelector('.site-screenshot'),url,brand,generation):Promise.resolve(true);
-}
-function showPreviewScreenshotError(container,website){
-  container.replaceChildren();
-  const message=document.createElement('p');message.className='site-screenshot-status';
-  message.append('Website image unavailable. ');
-  const link=document.createElement('a');link.href=website;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open the original website';
-  message.appendChild(link);container.appendChild(message);
-}
-async function render(generation=previewGeneration){const data=state.data;if(!data)return;const directCheckout=data.directCheckout===true;const buyParams=new URLSearchParams(location.search);document.body.classList.toggle('buy-mode',buyParams.get('buy')==='1');const brand=data.brandName||data.title||host(data.url);const url=data.url||normalizeUrl(input.value);const accent=chooseAccent(data,url,brand);document.documentElement.style.setProperty('--orange',accent);document.documentElement.style.setProperty('--orange2',accent);const logoCandidates=normalizeLogoList(data,url);const logo=logoCandidates[0];const helper=assistantName(brand,data.industry||'');const mode=state.mode;const v=data.versions?.[mode]||{};const tool=tools[state.tool];const cards=fallbackCards(mode);const screenshotMode=data.preview?.mode==='screenshot';const siteVisual=screenshotMode?'<div class="site-screenshot" aria-label="Website screenshot preview"><p class="site-screenshot-status" role="status">Rendering website image…</p></div>':`<iframe src="${esc(url)}" title="Client site preview" loading="eager" referrerpolicy="no-referrer"></iframe>`;stage.innerHTML=`<div class="screen" style="--brand:${esc(accent)}"><div class="browser"><div class="chrome"><span class="light"></span><span class="light"></span><span class="light"></span><div class="addr">${esc(host(url))}</div><span class="pill">${screenshotMode?'site image · Rose interactive':'mockup'}</span></div><div class="site-frame">${siteVisual}<div class="fallback" id="fallback"><div class="fake-hero"><div class="fake-nav"><span>${esc(brand)}</span><div class="fake-links"><span>Services</span><span>About</span><span>Contact</span></div></div><h2>${esc(v.headline||`${brand}, upgraded with a smarter customer path.`)}</h2><p>${esc(v.subhead||data.description||'A client-specific preview showing the website with an AI intake tool imagined directly on top of it.')}</p></div><div class="fake-grid">${cards.map(c=>`<div class="fake-card"><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('')}</div></div></div><div class="real-rose-runtime-note" aria-hidden="true"></div></div></div>
-<section class="easy-buy" id="easyBuy"><div class="easy-actions"><button class="buy-agent voice" data-plan="Rose">Configure my Agent</button><div class="buy-reassure">Talk to the real Rose first, then keep shaping it in Workground after checkout.</div></div></section>
+function render(){const data=state.data;if(!data)return;const brand=data.brandName||data.title||host(data.url);const url=data.url||normalizeUrl(input.value);const accent=chooseAccent(data,url,brand);document.documentElement.style.setProperty('--orange',accent);document.documentElement.style.setProperty('--orange2',accent);const logoCandidates=normalizeLogoList(data,url);const logo=logoCandidates[0];const helper=assistantName(brand,data.industry||'');const mode=state.mode;const v=data.versions?.[mode]||{};const tool=tools[state.tool];const cards=fallbackCards(mode);stage.innerHTML=`<div class="screen" style="--brand:${esc(accent)}"><div class="browser"><div class="chrome"><span class="light"></span><span class="light"></span><span class="light"></span><div class="addr">${esc(host(url))}</div><span class="pill">mockup</span></div><div class="site-frame"><div class="site-preview-surface"></div></div><div class="preview-tools"><span class="preview-label" role="status"></span><button type="button" id="screenshotSwitch">Use screenshot preview</button><button type="button" id="screenshotRetry">Retry screenshot</button><button type="button" id="captureDesktop">Desktop screenshot</button><button type="button" id="captureMobile">Mobile screenshot</button><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open original website ↗</a></div><div class="real-rose-runtime-note" aria-hidden="true"></div></div></div>
+<section class="easy-buy" id="easyBuy"><div><strong>Get Rose on Your Website</strong></div><div class="easy-actions"><button class="buy-agent voice" data-plan="Rose">See your options</button><div class="buy-reassure"><b>You are not locked into this preview.</b><br>After checkout, Wildrose tunes the final agent before it goes live.</div></div></section>
 <section class="buy-screen" id="buyScreen" aria-label="Buy your agent">
   <div class="buy-body">
     <button class="back-link" type="button" id="backToDemo">← Back to preview</button>
-    <div class="buy-heading"><h2>Make Rose yours.</h2><p class="buy-sub">Same Rose agent. Choose how many voice minutes you need.</p><p class="buy-site">${esc(host(url))}</p></div>
-    <div class="buy-choice"><button type="button" class="plan-pick" data-plan="Rose Basic — CA$39/mo" aria-pressed="false"><b>Basic</b><span class="money" data-rose-cad="39">CA$39</span><small>/mo · 75 voice minutes/month</small></button><button type="button" class="plan-pick active" data-plan="Rose Pro — CA$129/mo" aria-pressed="true"><b>Pro</b><span class="money" data-rose-cad="129">CA$129</span><small>/mo · 275 voice minutes/month</small></button></div>
-    <div class="rose-currency-picker" data-rose-currency-picker>View estimates in <button type="button" data-rose-currency="CAD" aria-pressed="true">CAD</button><button type="button" data-rose-currency="USD" aria-pressed="false">USD</button></div>
-    <p class="rose-currency-note" data-rose-currency-note>Square checkout is charged in CAD.</p><button type="button" class="plan-pick enterprise-option" data-plan="Rose Enterprise — Custom quote" aria-pressed="false">Need more? <b>Ask about Enterprise →</b></button>
-    <div class="selected-plan" role="status" aria-live="polite">Selected plan: <b id="selectedPlanLabel">Rose Pro — CA$129/mo</b></div>
-    <form class="checkout-form" id="checkoutForm"><label class="checkout-field">Business name<input name="business" autocomplete="organization" value="${esc(brand)}"></label><label class="checkout-field">Website<input name="website" type="text" inputmode="url" value="${esc(host(url))}"></label><label class="checkout-field full">Your email for setup<input name="email" type="email" autocomplete="email" placeholder="you@business.com" value="" required></label><details class="checkout-optional"><summary>Add contact details <span>(optional)</span></summary><div class="optional-fields"><label class="checkout-field">Phone<input name="personalPhone" type="tel" autocomplete="tel" placeholder="Optional" value=""></label></div></details><input name="sitePlatform" type="hidden" value="${esc(data.sitePlatform||data.siteProvider?.provider||'')}"><input name="plan" type="hidden" value="Rose Pro — CA$129/mo"><label class="checkout-field full">Promo code <span>(optional)</span><input name="promoCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter code"></label><div class="promo-result" id="promoResult" role="alert"></div><button class="checkout-main" type="submit">Continue to payment →</button><a class="checkout-fallback-link" id="checkoutFallbackLink" target="_top" rel="noopener">Open secure checkout</a></form><div class="enterprise-contact" id="enterpriseContact"><p>Need an arrangement beyond Basic or Pro? Tell us about your website and what you need. We’ll discuss the fit and provide a quote before any payment.</p><a id="enterpriseEmail" href="mailto:jack@wildroseautomations.ca">Request a custom quote</a></div><p class="screen-note checkout-note">Prices in CAD. After payment, open the Workground setup link sent to this email. Configure and test Rose there; Wildrose helps connect your website. You approve Rose before it goes live.</p><details class="checkout-terms checkout-note"><summary>What’s included</summary><p>Basic and Pro include setup help and hosted fallback. If we can’t get Rose live, your first payment is refunded. Extra voice minutes are 29¢/min.</p></details>
+    <span class="conversion-eyebrow">How do you want to get Rose live?</span>
+    <h2>Put Rose on ${esc(host(url))}.</h2>
+    <p class="buy-sub">Choose how you want to get Rose live: buy your agent online, or bring the preview to the Rose team for help with the details.</p>
+    <div class="purchase-paths" aria-label="Choose a Rose purchase path"><button type="button" class="purchase-path primary" id="startSelfServe"><b>Buy Your Agent</b><span>Pick a plan, pay securely, then configure and install Rose.</span><span class="path-price">From CA$39/month</span></button><button type="button" class="purchase-path" id="talkToTeam"><b>Talk to the Rose team</b><span>Bring us your preview and get help with answers, routing, installation, or a custom workflow.</span><span class="path-price">We will arrange a time with you</span></button></div>
+    <div class="self-serve-screen" id="selfServeScreen">
+    <div class="buy-choice"><button type="button" class="plan-pick" data-plan="Rose Basic — CA$39/mo"><b>Basic</b><span class="money">CA$39/mo</span><small>75 voice minutes/month</small></button><button type="button" class="plan-pick active" data-plan="Rose Pro — CA$129/mo"><b>Pro</b><span class="money">CA$129/mo</span><small>275 voice minutes/month</small></button></div>
+    <div class="selected-plan">Selected plan: <b id="selectedPlanLabel">Rose Pro — CA$129/mo</b></div>
+    <form class="checkout-form" id="checkoutForm"><input name="business" placeholder="Business name" value="${esc(brand)}"><input name="website" placeholder="Website" value="${esc(host(url))}"><input name="email" type="email" placeholder="Business email from website" value="${esc(data.email||'')}" required><input name="personalEmail" type="email" placeholder="Personal email optional" value=""><input name="personalPhone" type="tel" placeholder="Personal phone optional" value=""><input name="sitePlatform" type="hidden" value="${esc(data.sitePlatform||data.siteProvider?.provider||'')}"><input name="purchasePath" type="hidden" value="self_serve"><input name="plan" type="hidden" value="Rose Pro — CA$129/mo"><input name="promoCode" class="promo-code-input" placeholder="Promo code optional"><div class="promo-result" id="promoResult" role="alert"></div><button class="checkout-main" type="submit">Continue to secure checkout →</button><a class="checkout-fallback-link" id="checkoutFallbackLink" target="_top" rel="noopener">Open secure checkout</a></form><p class="screen-note">Next: pay securely, then customize, test, and approve Rose before it goes live.</p>
+    <p class="screen-note">Includes setup help, hosted fallback, and first-payment refund if we can’t get Rose live. Extra voice minutes are 29¢/min.</p>
+    </div>
+    <section class="assisted-screen" id="assistedScreen" aria-live="polite"><h3>Book an information meeting with us.</h3><p>Send your preview details and the best time to reach you. We will confirm your information meeting directly; no payment is taken on this path.</p><form class="meeting-form" id="meetingForm"><input name="name" placeholder="Your name"><input name="businessName" value="${esc(brand)}" placeholder="Business name"><input name="email" type="email" value="${esc(data.email||'')}" placeholder="Work email" required><input name="phone" type="tel" placeholder="Best phone number" required><input name="preferredTime" placeholder="Best day / time to talk" required><input name="website" value="${esc(url)}" type="hidden"><input name="plan" value="Rose Pro — CA$129/mo" type="hidden"><input name="purchasePath" value="assisted_setup" type="hidden"><textarea name="notes" placeholder="What would you like Rose to handle? Answers, lead routing, voice, install help, or a custom workflow."></textarea><button class="meeting-submit" type="submit">Request an information meeting →</button></form><div class="meeting-status" id="meetingStatus" role="status"></div></section>
   </div>
 </section>
 <section class="conversion" id="conversion">
   <div class="conversion-card">
     <span class="conversion-eyebrow">Looks good?</span>
     <h2>Put Rose on ${esc(host(url))}.</h2>
-    <p>Pick Basic or Pro and complete checkout. Use your checkout email to open Rose Workground, configure your agent, and arrange installation with Wildrose.</p>
+    <p>Pick Basic or Pro. We’ll save the site details and setup basics first, then send them to checkout so Jack has everything needed to install it.</p>
     <div class="conversion-plans">
       <article class="rose-plan">
         <h3>Rose</h3>
-        <div class="price"><span data-rose-cad="129">CA$129</span><small>/mo</small></div>
+        <div class="price">$129<small>/mo</small></div>
         <ul><li>AI chat + Rose voice</li><li>Captures leads and contact info</li><li>275 voice minutes included</li><li>No setup fee</li></ul>
-        <button class="buy chat" data-plan="Rose">Configure my Agent</button>
+        <button class="buy chat" data-plan="Rose">Buy Your Agent</button>
       </article>
       <article class="rose-plan featured">
         <h3>Rose Guarantee</h3>
         <div class="price">100%<small> refund</small></div>
         <ul><li>We help install it</li><li>Or host a simple Wildrose page</li><li>If we can’t get it live, refund</li><li>No code required from you</li></ul>
-        <button class="buy voice" data-plan="Rose">Configure my Agent</button>
+        <button class="buy voice" data-plan="Rose">Buy Your Agent</button>
       </article>
     </div>
   </div>
   <div class="conversion-card lead-card">
     <span class="conversion-eyebrow">Install details</span>
-    <h3>What email should we use to set up Rose?</h3>
-    <p>Enter an email you check. You will use it to create your Rose Workground account after payment.</p>
+    <h3>Where should we send setup notes?</h3>
+    <p>One clean step before Square. If checkout is abandoned, Jack still gets the website, plan, and email to follow up.</p>
     <form class="lead-form" id="roseLeadForm">
       <input name="business" placeholder="Business name" value="${esc(brand)}">
       <input name="website" placeholder="Website" value="${esc(host(url))}">
-      <input name="email" placeholder="Your email for setup" type="email" autocomplete="email" value="" required>
-
+      <input name="email" placeholder="Business email from website" type="email" value="${esc(data.email||'')}" required>
+      <input name="personalEmail" placeholder="Personal email optional" type="email" value="">
       <input name="personalPhone" placeholder="Personal phone optional" type="tel" value="">
       <input name="sitePlatform" type="hidden" value="${esc(data.sitePlatform||data.siteProvider?.provider||'')}">
       <select name="plan"><option>Rose Basic — CA$39/mo</option><option selected>Rose Pro — CA$129/mo</option><option>Not sure — ask Jack</option></select>
       <button class="lead-submit" type="submit">Continue →</button>
     </form>
-    <p class="tiny-note">Next: Square checkout → Workground account → configure and test → website install.</p>
-    <div class="funnel-steps"><span>Preview</span><span>Checkout</span><span>Workground</span><span>Install</span><span>Live</span></div>
+    <p class="tiny-note">Next: save lead → setup basics → Square checkout → Rose install.</p>
+    <div class="funnel-steps"><span>Preview</span><span>Checkout</span><span>Customize</span><span>Install</span><span>Live</span></div>
   </div>
-</section>`;const previewReady=initializeWebsitePreview(screenshotMode,url,brand,generation);if(!directCheckout)installRealRoseWidget({title:helper,businessName:brand,businessId:widgetClientId(brand,url),ownerEmail:data.email||'',accent,logo,url,businessContext:siteAssistantContext(data,brand,url),services:[...(data.services||[]),...(data.detected?.services||[])].filter(Boolean).slice(0,8).join(', ')});document.querySelectorAll('.mini').forEach(b=>b.onclick=()=>showToast(b.dataset.action==='demo'?'Demo state: Rose starts the intake flow on their site.':'Lead state: sends staff the clean summary and contact details.'));async function openBuy(plan='Rose Pro — CA$129/mo'){const agent=await window.__rosePreviewGetAgent?.();if(agent)sessionStorage.setItem('rosePreviewHandoff',JSON.stringify({id:agent.id,token:agent.token,website:agent.config.settings.website,expiresAt:agent.expiresAt}));const next=carryReachrParams(new URL('https://wildroseautomations.ca/configure/'));if(!directCheckout&&url&&url!=='about:blank'){next.searchParams.set('from','demo');next.searchParams.set('website',url);next.searchParams.set('business',brand);if(data.scanId)next.searchParams.set('scanId',data.scanId);const summary=String(data.description||data.summary||'').trim();if(summary)next.searchParams.set('summary',summary.slice(0,1200));if(data.industry)next.searchParams.set('industry',String(data.industry).slice(0,120));if(accent)next.searchParams.set('accent',accent);if(logo&&/^https:\/\//i.test(logo))next.searchParams.set('logo',logo)}if(String(plan).toLowerCase().includes('basic'))next.searchParams.set('plan','basic');if(embedMode&&window.parent&&window.parent!==window)window.parent.postMessage({type:'roseCheckoutRedirect',target:next.href},previewParentOrigin);else location.assign(next.href);return;if(embedMode&&window.parent&&window.parent!==window){document.body.classList.add('buy-mode');window.parent.postMessage({type:'roseBuyView',active:true},previewParentOrigin)}const screen=document.getElementById('buyScreen');screen?.classList.add('active');const enterprise=plan==='Rose Enterprise — Custom quote';document.querySelectorAll('.plan-pick').forEach(p=>{const active=p.dataset.plan===plan;p.classList.toggle('active',active);p.setAttribute('aria-pressed',String(active))});screen?.querySelector('.buy-body')?.classList.toggle('enterprise-selected',enterprise);document.getElementById('enterpriseContact')?.classList.toggle('active',enterprise);const contact=document.getElementById('enterpriseEmail');if(contact){contact.href='mailto:jack@wildroseautomations.ca?'+new URLSearchParams({subject:'Rose Enterprise quote',body:`Website: ${host(url)}\nBusiness: ${brand}\n\nWhat we need: `}).toString()}const hidden=document.querySelector('#checkoutForm [name=plan]');if(hidden)hidden.value=plan;const label=document.getElementById('selectedPlanLabel');if(label)label.textContent=plan;screen?.scrollIntoView({behavior:'smooth',block:'start'});}document.querySelectorAll('.buy,.buy-agent').forEach(btn=>btn.onclick=()=>openBuy('Rose Pro — CA$129/mo'));document.querySelectorAll('.plan-pick').forEach(btn=>btn.onclick=()=>openBuy(btn.dataset.plan));window.RoseCurrency?.mount(stage);async function submitRoseLead(form){const button=form.querySelector('button[type=submit]');const old=button?.textContent||'Continue';if(button){button.disabled=true;button.textContent='Saving…'}const payload=Object.fromEntries(new FormData(form).entries());payload.businessName=payload.businessName||payload.business;payload.source='mockup-funnel';payload.sourcePage=location.href;payload.mockupHost=host(url);payload.mockupBrand=brand;payload.sitePlatform=payload.sitePlatform||data.sitePlatform||data.siteProvider?.provider||'';const promoResult=document.getElementById('promoResult');if(promoResult){promoResult.classList.remove('show','error','success');promoResult.textContent=''}try{const saved=await postJson(API+'/api/rose-checkout-lead',payload,20000);window.wrFunnel?.('lead_saved');const enteredPromo=String(payload.promoCode||'').trim();if(enteredPromo&&!saved.promoApplied){if(promoResult){promoResult.textContent='That promo code is not valid. Check the code or leave it blank to continue.';promoResult.classList.add('show','error')}const promoInput=form.querySelector('[name=promoCode]');promoInput?.focus();const fallback=document.getElementById('checkoutFallbackLink');fallback?.classList.remove('show');if(button){button.disabled=false;button.textContent=old}return}if(saved.promoApplied&&promoResult){promoResult.textContent=saved.promoMessage||'Promo applied.';promoResult.classList.add('show','success')}try{localStorage.setItem('rosePendingInstall',JSON.stringify({id:saved.id||'',businessName:payload.businessName||payload.business||'',website:payload.website||'',email:payload.email||'',sitePlatform:payload.sitePlatform||'',plan:payload.plan||'',installGuideUrl:saved.installGuideUrl||'',savedAt:new Date().toISOString()}));}catch(_){}const target=saved.nextUrl||saved.installGuideUrl||saved.onboardingUrl||saved.checkoutUrl;const fallback=document.getElementById('checkoutFallbackLink');if(fallback&&target){fallback.href=target;fallback.classList.add('show');fallback.textContent='Open secure checkout →'}if(button){button.textContent='Opening checkout…'}if(window.parent&&window.parent!==window){window.parent.postMessage({type:'roseCheckoutRedirect',target},'*');setTimeout(()=>{if(button){button.disabled=false;button.textContent='Open secure checkout →';button.onclick=()=>{window.open(target,'_top')}}},1400)}else{location.href=target};}catch(err){const promoError=form.querySelector('[name=promoCode]')?.value?.trim();const promoResult=document.getElementById('promoResult');if(promoError&&promoResult){promoResult.textContent=err.message||'Could not apply that code.';promoResult.classList.add('show','error');}else showToast(err.message||'Could not start checkout');if(button){button.disabled=false;button.textContent=old}}}document.querySelectorAll('#checkoutForm,#roseLeadForm').forEach(f=>f.onsubmit=e=>{e.preventDefault();submitRoseLead(e.currentTarget)});document.getElementById('backToDemo')?.addEventListener('click',()=>{if(directCheckout){location.assign('/');return}document.getElementById('buyScreen')?.classList.remove('active');document.body.classList.remove('buy-mode');if(embedMode&&window.parent&&window.parent!==window)window.parent.postMessage({type:'roseBuyView',active:false},previewParentOrigin);const current=new URL(location.href);if(current.searchParams.has('buy')){current.searchParams.delete('buy');current.searchParams.delete('plan');history.replaceState(null,'',current)}stage.scrollIntoView({behavior:'smooth',block:'start'});});document.getElementById('roseLeadForm')?.addEventListener('submit',e=>{e.preventDefault();openBuy(document.querySelector('[name=plan]')?.value?.includes('39')?'Rose Basic — CA$39/mo':'Rose Pro — CA$129/mo')});setTimeout(()=>{const bar=document.getElementById('easyBuy'),top=(bar?.getBoundingClientRect().top||0)+window.scrollY-window.innerHeight+140;window.scrollTo({top:Math.max(0,top),behavior:'smooth'});},140);if(!screenshotMode)setTimeout(()=>{const fb=$('fallback');const iframe=document.querySelector('.site-frame iframe');try{if(!iframe?.contentWindow)fb?.classList.add('on')}catch{fb?.classList.add('on')}},2600);if(directCheckout){document.getElementById('backToDemo').textContent='← Back to home';document.querySelector('.buy-site')?.remove();document.querySelector('#checkoutForm [name=business]').required=true;document.querySelector('#checkoutForm [name=website]').required=true;}const params=new URLSearchParams(location.search);if(params.get('buy')==='1')setTimeout(()=>openBuy(params.get('plan')||'Rose Pro — CA$129/mo'),220);if(await previewReady&&generation===previewGeneration){document.body.classList.remove('scanning');document.body.classList.add('ready')}}
-async function generate(e){
-  e?.preventDefault();const website=input.value.trim();if(!website)return;
-  window.wrFunnel?.('preview_attempt');
-  const generation=++previewGeneration;
-  const old=build.dataset.previewIdleLabel||build.textContent;build.dataset.previewIdleLabel=old;
-  document.body.classList.add('setup-mode','scanning');document.body.classList.remove('ready');mock.classList.add('show');$('loadingDomain').textContent=cleanUrl(website);stage.innerHTML='';build.disabled=true;build.textContent='Building…';mock.scrollIntoView({behavior:'smooth',block:'start'});
-  const minLoad=new Promise(r=>setTimeout(r,3000));
-  try{
-    const data=await postJson(API+'/api/site-mockup',{website,sourcePage:location.href});await minLoad;
-    if(generation!==previewGeneration)return;
-    state={data,mode:data.recommendation==='complete-rebuild'?'rebuild':'facelift',tool:'voice',compact:false};
-    await render(generation);
-    window.wrFunnel?.('preview_ready');
-  }catch(err){
-    await minLoad;if(generation!==previewGeneration)return;
-    window.wrFunnel?.('preview_error');
-    document.body.classList.remove('scanning');document.body.classList.add('ready');
-    let suggestedUrl='',suggestedHost='';try{const u=new URL(err.suggestion?.url);if(u.protocol==='https:'&&u.hostname===err.suggestion.host){suggestedUrl=u.href;suggestedHost=u.hostname}}catch{}
-    stage.innerHTML=`<div class="screen"><div class="browser"><div class="chrome"><span class="light"></span><span class="light"></span><span class="light"></span><div class="addr">error</div></div><div class="fallback on"><div class="fake-hero"><h2>Could not build that preview.</h2><p>${esc(err.name==='AbortError'?'The site scan took too long. Try a simpler public URL.':(err.message||'Unknown error'))}</p><button type="button" class="btn primary" id="retryPreview">Retry preview</button>${suggestedUrl?`<button type="button" class="btn primary" id="suggestedWebsite">Did you mean ${esc(suggestedHost)}?</button><p>Possible website match — check that it belongs to the right business.</p>`:''}</div></div></div></div>`;
-    document.getElementById('retryPreview')?.addEventListener('click',()=>generate());
-    if(suggestedUrl)document.getElementById('suggestedWebsite').onclick=()=>{input.value=suggestedUrl;generate()};
-  }finally{if(generation===previewGeneration){build.disabled=false;build.textContent=old}}
-}
+</section>`;document.body.classList.remove('scanning');document.body.classList.add('ready');installRealRoseWidget({title:helper,businessName:brand,businessId:widgetClientId(brand,url),ownerEmail:data.email||'',accent,logo,url,businessContext:siteAssistantContext(data,brand,url),services:[...(data.services||[]),...(data.detected?.services||[])].filter(Boolean).slice(0,8).join(', ')});document.querySelectorAll('.mini').forEach(b=>b.onclick=()=>showToast(b.dataset.action==='demo'?'Demo state: Rose starts the intake flow on their site.':'Lead state: sends staff the clean summary and contact details.'));function openBuy(plan='Rose Pro — CA$129/mo'){const screen=document.getElementById('buyScreen');screen?.classList.add('active');document.querySelectorAll('.plan-pick').forEach(p=>p.classList.toggle('active',p.dataset.plan===plan));const hidden=document.querySelector('#checkoutForm [name=plan]');if(hidden)hidden.value=plan;const label=document.getElementById('selectedPlanLabel');if(label)label.textContent=plan;screen?.scrollIntoView({behavior:'smooth',block:'start'});}function goToWorkground(){const params=new URLSearchParams({website:url||'',autostart:'1'});if(brand)params.set('businessName',brand);if(data.email)params.set('email',data.email);window.location.href='/rose-onboarding.html?'+params.toString();}document.querySelectorAll('.buy,.buy-agent').forEach(btn=>btn.onclick=()=>goToWorkground());document.querySelectorAll('.plan-pick').forEach(btn=>btn.onclick=()=>openBuy(btn.dataset.plan));async function submitRoseLead(form){const button=form.querySelector('button[type=submit]');const old=button?.textContent||'Continue';if(button){button.disabled=true;button.textContent='Saving…'}const payload=Object.fromEntries(new FormData(form).entries());payload.businessName=payload.businessName||payload.business;payload.source='mockup-funnel';payload.sourcePage=location.href;payload.mockupHost=host(url);payload.mockupBrand=brand;payload.sitePlatform=payload.sitePlatform||data.sitePlatform||data.siteProvider?.provider||'';const promoResult=document.getElementById('promoResult');if(promoResult){promoResult.classList.remove('show','error','success');promoResult.textContent=''}try{const saved=await postJson(API+'/api/rose-checkout-lead',payload,20000);window.reachrFunnel?.('lead_saved');window.wrTrack?.('rose_checkout_lead_saved');const enteredPromo=String(payload.promoCode||'').trim();if(saved.checkoutRequired&&!saved.checkoutAvailable){if(promoResult){promoResult.textContent='Your setup details are saved, but secure checkout for these plans is not connected yet. The Rose team will follow up to finish setup.';promoResult.classList.add('show','error')}if(button){button.disabled=false;button.textContent='Checkout not ready — details saved'}return}if(enteredPromo&&!saved.promoApplied){if(promoResult){promoResult.textContent='That promo code is not valid. Check the code or leave it blank to continue.';promoResult.classList.add('show','error')}const promoInput=form.querySelector('[name=promoCode]');promoInput?.focus();const fallback=document.getElementById('checkoutFallbackLink');fallback?.classList.remove('show');if(button){button.disabled=false;button.textContent=old}return}if(saved.promoApplied&&promoResult){promoResult.textContent=saved.promoMessage||'Promo applied.';promoResult.classList.add('show','success')}try{localStorage.setItem('rosePendingInstall',JSON.stringify({id:saved.id||'',businessName:payload.businessName||payload.business||'',website:payload.website||'',email:payload.email||'',sitePlatform:payload.sitePlatform||'',plan:payload.plan||'',installGuideUrl:saved.installGuideUrl||'',savedAt:new Date().toISOString()}));}catch(_){}const target=saved.nextUrl||saved.installGuideUrl||saved.onboardingUrl||saved.checkoutUrl;const fallback=document.getElementById('checkoutFallbackLink');if(fallback&&target){fallback.href=target;fallback.classList.add('show');fallback.textContent='Open secure checkout →'}if(button){button.textContent='Opening checkout…'}if(window.parent&&window.parent!==window){window.parent.postMessage({type:'roseCheckoutRedirect',target},'*');setTimeout(()=>{if(button){button.disabled=false;button.textContent='Open secure checkout →';button.onclick=()=>{window.open(target,'_top')}}},1400)}else{location.href=target};}catch(err){showToast(err.message||'Could not start checkout');if(button){button.disabled=false;button.textContent=old}}}document.querySelectorAll('#checkoutForm,#roseLeadForm').forEach(f=>f.onsubmit=e=>{e.preventDefault();submitRoseLead(e.currentTarget)});document.getElementById('backToDemo')?.addEventListener('click',()=>{const bar=document.getElementById('easyBuy'),top=(bar?.getBoundingClientRect().top||0)+window.scrollY-window.innerHeight+140;window.scrollTo({top:Math.max(0,top),behavior:'smooth'});});document.getElementById('roseLeadForm')?.addEventListener('submit',e=>{e.preventDefault();openBuy(document.querySelector('[name=plan]')?.value?.includes('Rose Basic')?'Rose Basic — CA$39/mo':'Rose Pro — CA$129/mo')});setTimeout(()=>{const bar=document.getElementById('easyBuy'),top=(bar?.getBoundingClientRect().top||0)+window.scrollY-window.innerHeight+140;window.scrollTo({top:Math.max(0,top),behavior:'smooth'});},140);initializeWebsitePreview(data,url)}
+stage.addEventListener('click',event=>{const target=event.target.closest('button');if(!target)return;const self=document.getElementById('selfServeScreen'),assisted=document.getElementById('assistedScreen');if(target.id==='startSelfServe'){self?.classList.remove('hidden');assisted?.classList.remove('active');target.closest('.buy-body')?.querySelector('[name=purchasePath]')?.setAttribute('value','self_serve');self?.scrollIntoView({behavior:'smooth',block:'center'});}if(target.id==='talkToTeam'){self?.classList.add('hidden');assisted?.classList.add('active');assisted?.scrollIntoView({behavior:'smooth',block:'center'});}});
+stage.addEventListener('submit',async event=>{const form=event.target;if(form.id!=='meetingForm')return;event.preventDefault();const button=form.querySelector('button[type=submit]'),status=document.getElementById('meetingStatus'),old=button.textContent;button.disabled=true;button.textContent='Sending request…';status.classList.remove('show');try{const payload=Object.fromEntries(new FormData(form).entries());payload.source='mockup-assisted-sales';payload.sourcePage=location.href;payload.mockupHost=host(state.data?.url||input.value);payload.mockupBrand=state.data?.brandName||state.data?.title||'';const result=await postJson(API+'/api/rose-meeting-request',payload);status.textContent=result.message||'Your setup request is with the Rose team. We will confirm a time directly.';status.classList.add('show');if(result.bookingUrl)location.href=result.bookingUrl;else form.reset();}catch(error){status.textContent=error.message||'Could not send the meeting request.';status.classList.add('show');}finally{button.disabled=false;button.textContent=old;}});
+async function generate(e){e?.preventDefault();const website=input.value.trim();if(!website)return;window.reachrFunnel?.('preview_attempt');document.body.classList.add('setup-mode','scanning');document.body.classList.remove('ready');mock.classList.add('show');$('loadingDomain').textContent=cleanUrl(website);stage.innerHTML='';build.disabled=true;const old=build.textContent;build.textContent='Building…';mock.scrollIntoView({behavior:'smooth',block:'start'});const minLoad=new Promise(r=>setTimeout(r,3000));try{const dataPromise=postJson(API+'/api/site-mockup',{website,sourcePage:location.href});const data=await dataPromise;await minLoad;state={data,mode:data.recommendation==='complete-rebuild'?'rebuild':'facelift',tool:'voice',compact:false};render();window.reachrFunnel?.('preview_ready')}catch(err){window.reachrFunnel?.('preview_error');await minLoad;document.body.classList.remove('scanning');document.body.classList.add('ready');let suggestedUrl='',suggestedHost='';try{const u=new URL(err.suggestion?.url);if(u.protocol==='https:'&&u.hostname===err.suggestion.host){suggestedUrl=u.href;suggestedHost=u.hostname}}catch{}stage.innerHTML=`<div class="screen"><div class="browser"><div class="chrome"><span class="light"></span><span class="light"></span><span class="light"></span><div class="addr">error</div></div><div class="fallback on"><div class="fake-hero"><h2>Could not build that preview.</h2><p>${esc(err.name==='AbortError'?'The site scan took too long. Try a simpler public URL.':(err.message||'Unknown error'))}</p>${suggestedUrl?`<button type="button" class="btn primary" id="suggestedWebsite">Did you mean ${esc(suggestedHost)}?</button><p>Possible website match — check that it belongs to the right business.</p>`:''}</div></div></div></div>`;if(suggestedUrl)document.getElementById('suggestedWebsite').onclick=()=>{input.value=suggestedUrl;generate()}}finally{build.disabled=false;build.textContent=old}}
 form.addEventListener('submit',generate);input.addEventListener('keydown',e=>{if(e.key==='Enter')generate(e)});
-document.addEventListener('click',e=>{
-  const target=e.target.closest?.('button');
-  if(target?.matches('.buy,.buy-agent,.plan-pick,#startSelfServe')) window.wrFunnel?.('purchase_view');
-  if(target?.id==='talkToTeam') window.wrFunnel?.('meeting_view');
-},true);
 const initialWebsite=new URLSearchParams(location.search).get('website');
 const embedMode=new URLSearchParams(location.search).get('embed')==='1';
-const previewParentOrigin=document.referrer?new URL(document.referrer).origin:location.origin;
 if(embedMode) document.body.classList.add('embed-mode');
-if(new URLSearchParams(location.search).get('buy')==='1'&&!initialWebsite){
-  document.body.classList.add('setup-mode','ready');
-  mock.classList.add('show');
-  state.data={url:'about:blank',directCheckout:true};
-  render();
-}else if(initialWebsite){
+if(initialWebsite){
   input.value=initialWebsite;
   window.addEventListener('load',()=>setTimeout(()=>generate(),250));
 }
+</script>
+<script>
+(function(){
+  var cssInjected=false;
+  function injectPillCSS(id,extra){
+    if(cssInjected)return;
+    cssInjected=true;
+    var sel=id?('#'+id+'.wr-ai .wr-fab'):'#rose2-widget.wr-ai .wr-fab';
+    var st=document.createElement('style');
+    st.textContent=
+      sel+'{width:auto!important;height:56px!important;border-radius:999px!important;padding:0 20px 0 10px!important;background:#141414!important;color:#fff!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;box-shadow:0 18px 48px rgba(20,20,14,.24)!important;border:0!important;margin:0!important;isolation:auto!important}'+
+      sel+':hover{transform:translateY(-2px)!important;box-shadow:0 22px 60px rgba(20,20,14,.32)!important}'+
+      sel+' .wr-orb{display:none!important}'+
+      sel+' .wr-dot,.wr-ai.contained .wr-fab .wr-dot{width:36px!important;height:36px!important;min-width:36px!important;border-radius:999px!important;background:rgba(255,255,255,.12)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;display:grid!important;place-items:center!important}'+
+      sel+' img{width:22px!important;height:22px!important;border-radius:0!important}'+
+      sel+' .fab-pill-text strong{display:block;font-size:14px;font-weight:850;letter-spacing:-.01em;color:#fff}'+
+      sel+' .fab-pill-text small{display:block;color:rgba(255,255,255,.62);font-size:11.5px;margin-top:1px}';
+    document.head.appendChild(st);
+  }
+  function pillify(){
+    var ai=document.querySelector('.wr-ai.contained');
+    var fab=ai&&ai.querySelector('.wr-fab');
+    if(!fab||fab.dataset.p)return;
+    fab.dataset.p='1';
+    injectPillCSS(ai.id);
+    var s=document.getElementById('realRoseWidgetScript');
+    var title=(s&&s.dataset.title)||'Rose';
+    var t=document.createElement('span');
+    t.className='fab-pill-text';
+    t.innerHTML='<strong>Ask '+title+'</strong><small>Questions, booking, next steps</small>';
+    fab.appendChild(t);
+  }
+  new MutationObserver(function(){pillify()}).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>
