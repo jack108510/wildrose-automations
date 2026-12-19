@@ -1,0 +1,37 @@
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f5;color:#1a1a1a;font:17px/1.6 Inter,system-ui,sans-serif}
+header,footer{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:14px 20px;background:#000;color:#fff}
+header nav{display:flex;flex-wrap:wrap;gap:16px;margin-left:auto}
+header a,footer a{color:#fff}
+footer{flex-direction:column;align-items:flex-start;color:#bbb}
+footer p{margin:0}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none}
+.brand img{width:36px;height:36px}.brand img.small{width:24px;height:24px}
+main{max-width:860px;margin:auto;padding:0 20px}
+section{padding:36px 0;border-bottom:1px solid #e8e4dd}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1}
+a{color:#b23a14}
+.btn{display:inline-block;background:#c2410c;color:#fff!important;border:0;border-radius:100px;padding:11px 22px;font:600 1rem inherit;text-decoration:none;cursor:pointer}
+.fine,small{color:#5b616b;font-size:.9rem;display:block}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.steps li{margin-bottom:12px}.steps span{display:block}
+.card{background:#fff;border:1px solid #e8e4dd;border-radius:16px;padding:20px}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+figure{margin:0}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.flow div{background:#fff;border:1px solid #777;border-radius:10px;padding:10px}
+.flow .c{grid-column:1}.flow .b{grid-column:2;border-color:#c2410c}.flow .both{grid-column:1/-1;text-align:center}
+.flow .c::after,.flow .b::after{content:" ↓";font-weight:700}
+.scroll{overflow-x:auto}table{border-collapse:collapse;background:#fff}
+th,td{border:1px solid #e8e4dd;padding:8px;text-align:left;vertical-align:top}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+details{padding:8px 0}summary{cursor:pointer;font-weight:600}
+.form label{display:block;font-weight:600}.form label.check{font-weight:400}
+input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;padding:10px;font:inherit;border:1px solid #8a857d;border-radius:8px;background:#fff}
+fieldset{border:1px solid #e8e4dd;border-radius:10px}
+.err{color:#a40000;display:block}
+.hp{position:absolute;left:-9999px}
+form:has(input[name=path][value=business]:checked) .agency,
+form:has(input[name=path][value=agency]:checked) .business,
+form:not(:has(input[name=path]:checked)) :is(.agency,.business){display:none}
+@media(max-width:640px){.paths{grid-template-columns:1fr}.flow{gap:8px}.flow div{font-size:.85rem;padding:8px}header nav{order:3;width:100%;margin:0;font-size:.9rem}}
