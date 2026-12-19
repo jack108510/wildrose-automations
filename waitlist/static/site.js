@@ -30,9 +30,11 @@ if (form) {
       .map(([k, x]) => `${k.replaceAll('_', ' ')}: ${x}`).join('\n');
     const button = form.querySelector('button');
     button.disabled = true;
+    button.textContent = 'Sending...';
+    status.textContent = 'Sending. This can take up to two minutes. Please keep this page open.';
     try {
       const res = await fetch('https://wildrose-widget.wildeautomations.com/api/lead', {
-        method: 'POST', headers: {'Content-Type': 'application/json'},
+        method: 'POST', headers: {'Content-Type': 'application/json'}, signal: AbortSignal.timeout(150000),
         body: JSON.stringify({source: 'mcp-waitlist', projectType: `MCP pilot waitlist (${who})`, leadDestination: to,
           name: v('contact_name'), email: v('contact_email'), businessName: v('business_name'),
           website: v('website'), page: location.href, notes})
@@ -42,7 +44,8 @@ if (form) {
       location.assign('/waitlist/thank-you/');
     } catch {
       button.disabled = false;
-      status.textContent = `Your submission could not be sent. Please try again, or email ${to}.`;
+      button.textContent = 'Join the pilot waitlist';
+      status.textContent = `We could not confirm your submission. Please email ${to}.`;
     }
   });
 }
